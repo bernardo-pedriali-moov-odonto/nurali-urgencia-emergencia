@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertInquirySchema, inquiries } from './schema';
+import { createLeadRequestSchema, insertInquirySchema, inquiries } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -23,6 +23,27 @@ export const api = {
       },
     },
   },
+  leads: {
+    create: {
+      method: 'POST' as const,
+      path: '/api/leads' as const,
+      input: createLeadRequestSchema,
+      responses: {
+        201: z.object({
+          name: z.string(),
+          whatsapp: z.string(),
+          treatment: z.string(),
+          urgency: z.enum(["routine", "urgent"]),
+          origin_section: z.string(),
+          created_at: z.string(),
+        }),
+        400: errorSchemas.validation,
+      },
+    },
+  },
+  health: {
+    path: '/api/health' as const,
+  },
 };
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {
@@ -40,3 +61,5 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
 export type InquiryInput = z.infer<typeof api.inquiries.create.input>;
 export type InquiryResponse = z.infer<typeof api.inquiries.create.responses[201]>;
 export type ValidationError = z.infer<typeof errorSchemas.validation>;
+export type LeadInput = z.infer<typeof api.leads.create.input>;
+export type LeadResponse = z.infer<typeof api.leads.create.responses[201]>;

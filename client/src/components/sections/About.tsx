@@ -1,8 +1,7 @@
 import { FadeIn } from "@/components/FadeIn";
 import { Button } from "@/components/ui/button";
-
-import Captura_de_Tela_2026_02_23_a_s_14_24_10 from "@assets/Captura de Tela 2026-02-23 às 14.24.10.png";
-import brandMark from "@assets/729648989_17979701607046022_4830402795257935377_n_1788612182720.jpg";
+import { siteConfig } from "@/config/siteConfig";
+import { whatsappUrl } from "@/lib/site";
 
 export function AboutMission() {
   return (
@@ -17,9 +16,10 @@ export function AboutMission() {
             </div>
             <div className="w-36 h-36 md:w-40 md:h-40 rounded-[28px] bg-[#EFDCB5] flex flex-col items-center justify-center text-center shadow-xl">
               <img
-                src={brandMark}
-                alt="Marca Hadiant Clinic"
-                className="h-16 w-16 object-contain md:h-20 md:w-20"
+                src="/brand/simbolo-estrela.jpg"
+                alt=""
+                aria-hidden="true"
+                className="h-16 w-16 rounded-full object-cover md:h-20 md:w-20"
               />
               <span className="text-[10px] uppercase tracking-[0.18em] text-[#3f3730]/75 mt-2">Cuidado<br/>personalizado</span>
             </div>
@@ -94,11 +94,9 @@ export function About() {
             <div className="relative">
               <FadeIn direction="left">
                 <div className="relative aspect-[3/4] rounded-[28px] overflow-hidden shadow-2xl">
-                  <img
-                    src={Captura_de_Tela_2026_02_23_a_s_14_24_10}
-                    alt="Clinic Professional"
-                    className="w-full h-full object-cover"
-                  />
+                  <div className="flex h-full items-center justify-center bg-[#F1EEE8] p-10">
+                    <img src="/brand/logo-principal.jpg" alt={siteConfig.brandName} className="w-full max-w-sm object-contain mix-blend-multiply" loading="lazy" />
+                  </div>
                 </div>
                 {/* Floating Quote Card */}
                 <div className="absolute -bottom-10 -left-10 bg-[#3f3730] border-l-[3px] border-[#EFDCB5] p-8 shadow-xl max-w-xs hidden md:block">
@@ -118,11 +116,9 @@ export function About() {
             <div className="order-2 lg:order-1 relative">
               <FadeIn direction="right">
                  <div className="relative aspect-[4/3] rounded-[28px] overflow-hidden shadow-2xl">
-                   <img
-                     src={brandMark}
-                    alt="Dentist interacting with patient"
-                    className="w-full h-full object-cover"
-                  />
+                   <div className="flex h-full items-center justify-center bg-[#F1EEE8] p-10">
+                     <img src="/brand/selo-circular.jpg" alt="" aria-hidden="true" className="h-48 w-48 rounded-full object-cover" loading="lazy" />
+                   </div>
                 </div>
               </FadeIn>
             </div>
@@ -135,7 +131,7 @@ export function About() {
                   Sua Jornada para um Sorriso Saudável
                 </h2>
                  <p className="text-[#3f3730]/75 text-lg leading-relaxed mb-10">
-                   Na Hadiant, acreditamos que cuidar do sorriso pode ser uma experiência de bem-estar. Nosso compromisso é acompanhar você com tecnologia, precisão e atenção genuína.
+                   Na {siteConfig.brandName}, cuidar do sorriso começa com escuta, tecnologia e atenção a cada etapa.
                 </p>
                 <div className="flex flex-wrap gap-3 mb-12">
                   {[
@@ -154,7 +150,7 @@ export function About() {
                   asChild
                     className="bg-[#EFDCB5] hover:bg-[#3f3730] text-[#3f3730] hover:text-white rounded-full px-8 py-6 uppercase tracking-[0.16em] text-[11px] font-semibold transition-all duration-300 shadow-lg"
                 >
-                    <a href="https://wa.me/5585999378716?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Hadiant%20Clinic%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer">
+                    <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                     Solicitar uma Avaliação →
                   </a>
                 </Button>

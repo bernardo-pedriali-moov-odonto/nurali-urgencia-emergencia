@@ -17,6 +17,7 @@ import {
   Scan,
 } from "lucide-react";
 import { FadeIn } from "@/components/FadeIn";
+import { whatsappUrl } from "@/lib/site";
 
 const treatments = [
   {
@@ -149,7 +150,7 @@ export function Treatments() {
               </p>
             </div>
             <a
-              href="https://wa.me/5585999378716?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Hadiant%20Clinic%20e%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0 rounded-full bg-[#EFDCB5] px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3f3730] transition-colors hover:bg-white"

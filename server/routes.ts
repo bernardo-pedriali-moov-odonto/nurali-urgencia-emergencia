@@ -25,5 +25,43 @@ export async function registerRoutes(
     }
   });
 
+  app.post(api.leads.create.path, async (req, res) => {
+    try {
+      const input = api.leads.create.input.parse(req.body);
+      const lead = await storage.createLead({
+        name: input.name,
+        whatsapp: input.whatsapp,
+        treatment: input.treatment,
+        urgency: input.urgency,
+        originSection: input.origin_section,
+      });
+      res.status(201).json({
+        name: lead.name,
+        whatsapp: lead.whatsapp,
+        treatment: lead.treatment,
+        urgency: lead.urgency,
+        origin_section: lead.originSection,
+        created_at: lead.createdAt.toISOString(),
+      });
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
+  app.get(api.health.path, async (_req, res) => {
+    try {
+      await storage.checkHealth();
+      res.status(200).json({ status: "ok" });
+    } catch {
+      res.status(503).json({ status: "unavailable" });
+    }
+  });
+
   return httpServer;
 }

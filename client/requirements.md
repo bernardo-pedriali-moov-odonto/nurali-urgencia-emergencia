@@ -9,4 +9,5 @@ fontFamily: {
   display: ["var(--font-display)"],
 }
 Tailwind Config - extend colors (optional, but we use CSS vars so base tailwind is fine if mapped correctly).
-The contact form uses POST /api/inquiries
+The contact form submits leads through POST /api/leads; GET /api/health reports service status.
+The official Nuráli logo assets are stored in client/public/brand/.

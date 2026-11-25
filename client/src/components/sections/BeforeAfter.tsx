@@ -93,6 +93,7 @@ function VerticalComparison({ before, after, label }: ComparisonProps) {
         <img
           src={after}
           alt={`${label}, resultado depois do tratamento`}
+          loading="lazy"
           className="absolute inset-0 h-full w-full object-contain"
           draggable={false}
         />
@@ -105,6 +106,7 @@ function VerticalComparison({ before, after, label }: ComparisonProps) {
           <img
             src={before}
             alt=""
+            loading="lazy"
             className="absolute inset-x-0 top-0 h-[calc(10000%/var(--comparison-position))] min-h-full w-full object-contain"
             style={
               {

@@ -11,10 +11,12 @@ import { Location } from "@/components/sections/Location";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { SeoMetadata } from "@/components/SeoMetadata";
 
 export default function Home() {
   return (
     <main className="min-h-screen font-sans">
+      <SeoMetadata />
       <Navbar />
       <div className="relative">
         <Hero />
