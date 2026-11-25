@@ -1,6 +1,6 @@
 # Guia de assets — Nuráli Odontologia
 
-Neste projeto Vite, a pasta pública fica em `client/public/`: por exemplo, o caminho documental `/public/images/hero-dor-de-dente.jpg` corresponde ao arquivo `client/public/images/hero-dor-de-dente.jpg`, servido no site como `/images/hero-dor-de-dente.jpg`.
+Neste projeto Vite, a pasta pública fica em `client/public/`: por exemplo, o arquivo `client/public/images/hero-dor-de-dente.webp` é servido no site como `/images/hero-dor-de-dente.webp`.
 
 ## Marca oficial
 
@@ -12,9 +12,7 @@ Utilize os arquivos oficiais existentes em `/public/brand/`. Não redesenhe a ma
 
 ## Imagem principal
 
-- `/public/images/hero-dor-de-dente.jpg` — **obrigatório em formato paisagem 16:9, mínimo 1920×1080 px**. Foto editorial ampla de mulher adulta com dor de dente, posicionada preferencialmente no terço direito para equilibrar o texto à esquerda. Iluminação limpa e respeitosa; sem aparência alarmista ou hospitalar.
-
-Enquanto a imagem não existir, a página exibe um placeholder editorial com o caminho esperado e a descrição da cena.
+- `/public/images/hero-dor-de-dente.webp` — retrato enviado pelo cliente, otimizado para a web com transparência preservada. No desktop, a imagem fica à direita sem reduzir a largura do texto. No celular, ocupa o bloco visual acima do conteúdo, sem cortar o rosto ou a mão.
 
 ## Galeria e equipe
 

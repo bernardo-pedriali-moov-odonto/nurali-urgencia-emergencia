@@ -5,7 +5,7 @@ import { SmartImage } from "./SmartImage";
 
 export function Hero() {
   return <section id="inicio" className="hero">
-    <SmartImage priority src="/images/hero-dor-de-dente.jpg" alt="Retrato editorial de mulher adulta sentindo dor de dente" scene="Foto ampla (16:9 / 1920x1080px) de mulher com dor de dente posicionada levemente à direita, iluminação limpa" className="hero__photo" />
+    <SmartImage priority fit="contain" src="/images/hero-dor-de-dente.webp" alt="Mulher com dor de dente, com a mão apoiada no rosto" scene="Retrato de mulher com dor de dente, com fundo transparente e enquadramento à direita" className="hero__photo" />
     <div className="hero__veil" />
     <div className="hero__content">
       <div className="hero__status"><span /> Atendimento de urgência e consultas rápidas</div>
