@@ -30,7 +30,7 @@ export function SeoMetadata() {
     setMeta(
       'meta[property="og:image"]',
       "content",
-      new URL("/brand/logo-principal.jpg", window.location.origin).href,
+      new URL("/brand/logo-principal.png", window.location.origin).href,
     );
     setMeta('meta[property="og:image:alt"]', "content", siteConfig.brandName);
     setMeta('meta[name="twitter:card"]', "content", "summary_large_image");
