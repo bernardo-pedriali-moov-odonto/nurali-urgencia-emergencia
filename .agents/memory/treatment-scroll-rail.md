@@ -1,10 +1,10 @@
 ---
-name: Apresentação dos tratamentos
-description: Preferência atual para exibir os procedimentos odontológicos.
+name: Tratamentos complementares
+description: Escopo dos demais tratamentos na página dedicada à urgência.
 ---
 
-Apresentar os procedimentos em uma grade de cards com ícones, sem imagens. Incluir a lista completa dos procedimentos da clínica, com textos sempre visíveis e responsividade para celular e desktop.
+Na página de urgência, apresentar os demais tratamentos em um bloco compacto, com lista limpa ou chips elegantes e um botão discreto de avaliação completa. Não competir visualmente com o atendimento de urgência.
 
-**Why:** O usuário pediu que os tratamentos fossem apresentados como cards de procedimentos com ícones, sem imagens, para deixar a oferta da clínica clara.
+**Why:** A orientação de foco total em urgências substituiu a apresentação anterior de todos os tratamentos em uma grade de cards.
 
-**How to apply:** Ao atualizar a seção de tratamentos, preserve a grade de cards iconográficos e mantenha os nomes dos serviços apresentados pela clínica.
+**How to apply:** Dar prioridade à triagem por sintomas; reservar a seção complementar para limpeza, restauração, canal, extração, prótese, ortodontia, facetas e harmonização facial.

@@ -1,37 +1,24 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { Experience } from "@/components/sections/Experience";
-import { ClinicVideo } from "@/components/sections/ClinicVideo";
-import { Treatments } from "@/components/sections/Treatments";
-import { BeforeAfter } from "@/components/sections/BeforeAfter";
-import { Specialist } from "@/components/sections/Specialist";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { FAQ } from "@/components/sections/FAQ";
-import { Location } from "@/components/sections/Location";
-import { Contact } from "@/components/sections/Contact";
+import { ContinuedCare, ClinicProof, EmergencyTriage, HowItWorks, ReviewsAndFaq, WhyNurali } from "@/components/sections/EmergencyJourney";
+import { UrgencyContact } from "@/components/sections/UrgencyContact";
 import { Footer } from "@/components/sections/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { SeoMetadata } from "@/components/SeoMetadata";
 
 export default function Home() {
   return (
-    <main className="min-h-screen font-sans">
+    <main className="min-h-[100dvh] font-sans">
       <SeoMetadata />
       <Navbar />
-      <div className="relative">
-        <Hero />
-        <Specialist />
-      </div>
-      <BeforeAfter />
-      <ClinicVideo />
-      <div className="relative">
-        <Experience />
-        <Treatments />
-      </div>
-      <Testimonials />
-      <FAQ />
-      <Location />
-      <Contact />
+      <Hero />
+      <EmergencyTriage />
+      <HowItWorks />
+      <WhyNurali />
+      <ClinicProof />
+      <ContinuedCare />
+      <ReviewsAndFaq />
+      <UrgencyContact />
       <Footer />
       <FloatingWhatsApp />
     </main>

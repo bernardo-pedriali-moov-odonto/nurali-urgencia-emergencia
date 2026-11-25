@@ -4,15 +4,17 @@ import { isPlaceholder, trackEvent } from "@/lib/site";
 
 export function SeoMetadata() {
   useEffect(() => {
-    const title = `${siteConfig.brandName} | Atendimento odontológico com tecnologia`;
+    const title = `${siteConfig.brandName} | Urgência odontológica e consulta rápida`;
     const description =
-      "Odontologia e estética orofacial em São Paulo: avaliação individual, atendimento a urgências e orientação clara para cada etapa.";
+      "Dor de dente, dente quebrado ou prótese solta? Fale diretamente com a Nuráli para verificar um encaixe rápido, diagnóstico preciso e valores explicados antes do tratamento.";
     document.title = title;
 
     const setMeta = (selector: string, attribute: string, value: string) => {
       let element = document.head.querySelector<HTMLMetaElement>(selector);
       if (!element) {
         element = document.createElement("meta");
+        const identity = selector.match(/\[(name|property)="([^"]+)"\]/);
+        if (identity) element.setAttribute(identity[1], identity[2]);
         document.head.appendChild(element);
       }
       element.setAttribute(attribute, value);
@@ -35,15 +37,6 @@ export function SeoMetadata() {
     setMeta('meta[name="twitter:title"]', "content", title);
     setMeta('meta[name="twitter:description"]', "content", description);
 
-    const place = siteConfig.address.neighborhoodCity
-      .replace(/^\[PLACEHOLDER:\s*/, "")
-      .replace(/\]$/, "")
-      .split("—")
-      .at(-1)
-      ?.trim();
-    const [addressLocality, addressRegion] =
-      place?.split(",").map((part) => part.trim()) ?? [];
-
     const jsonLd = document.createElement("script");
     jsonLd.type = "application/ld+json";
     jsonLd.dataset.siteMetadata = "nurali";
@@ -55,18 +48,14 @@ export function SeoMetadata() {
       url: window.location.origin,
       sameAs: [siteConfig.instagramUrl],
       medicalSpecialty: ["Dentistry", "CosmeticDentistry"],
-      address: {
-        "@type": "PostalAddress",
-        ...(!isPlaceholder(siteConfig.address.street) && {
+      ...( !isPlaceholder(siteConfig.address.street) && {
+        address: {
+          "@type": "PostalAddress",
           streetAddress: siteConfig.address.street,
-        }),
-        ...(addressLocality && { addressLocality }),
-        ...(addressRegion && { addressRegion }),
-        ...(!isPlaceholder(siteConfig.address.zipCode) && {
-          postalCode: siteConfig.address.zipCode,
-        }),
-        addressCountry: "BR",
-      },
+          ...(!isPlaceholder(siteConfig.address.zipCode) && { postalCode: siteConfig.address.zipCode }),
+          addressCountry: "BR",
+        },
+      }),
     });
     document.head
       .querySelector('script[data-site-metadata="nurali"]')
