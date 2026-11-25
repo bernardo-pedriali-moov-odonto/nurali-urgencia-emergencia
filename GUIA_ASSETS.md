@@ -12,7 +12,7 @@ Utilize os arquivos oficiais existentes em `/public/brand/`. Não redesenhe a ma
 
 ## Imagem principal
 
-- `/public/images/hero-dor-de-dente.webp` — retrato enviado pelo cliente, otimizado para a web com transparência preservada. No desktop, a imagem fica à direita sem reduzir a largura do texto. No celular, ocupa o bloco visual acima do conteúdo, sem cortar o rosto ou a mão.
+- `/public/images/hero-dor-de-dente.webp` — retrato enviado pelo cliente, otimizado para a web com transparência preservada. No desktop, a imagem fica à direita sem reduzir a largura do texto. No celular, funciona como fundo do hero, com uma camada escura para preservar a legibilidade, sem ocupar um bloco separado.
 
 ## Galeria e equipe
 
