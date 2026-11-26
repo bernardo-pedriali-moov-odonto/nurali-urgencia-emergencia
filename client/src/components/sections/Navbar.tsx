@@ -9,11 +9,10 @@ export function Navbar() {
   return <header className="site-nav">
     <div className="site-nav__inner">
       <a href="#inicio" className="brand-mark" aria-label={`${siteConfig.brandName}, início`}>
-        <img className="brand-mark__star" src="/brand/simbolo-estrela.jpg" alt="" aria-hidden="true" width={42} height={42} />
-        <img src="/brand/logo-principal.png" alt={siteConfig.brandName} onLoad={(event) => { event.currentTarget.nextElementSibling?.setAttribute("hidden", "true"); }} onError={(event) => {
+        <img src="/brand/logo-completo.png" alt={siteConfig.brandName} width={1630} height={486} onLoad={(event) => { event.currentTarget.nextElementSibling?.setAttribute("hidden", "true"); }} onError={(event) => {
           const image = event.currentTarget;
-          if (image.src.endsWith(".png")) image.src = "/brand/logo-principal.jpg";
-          else { image.style.display = "none"; image.nextElementSibling?.removeAttribute("hidden"); }
+          image.style.display = "none";
+          image.nextElementSibling?.removeAttribute("hidden");
         }} />
         <span hidden>Nuráli</span>
       </a>
