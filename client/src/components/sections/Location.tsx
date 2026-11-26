@@ -70,12 +70,6 @@ export function Location() {
             </div>
           </div>
 
-          {!isPlaceholder(siteConfig.address.parkingInfo) && (
-            <div className="mt-7 border-l border-[#BFA05E] pl-4 text-sm leading-relaxed text-[#5E584F]">
-              {siteConfig.address.parkingInfo}
-            </div>
-          )}
-
           <a
             href={mapLinkAvailable ? siteConfig.address.mapsLink : whatsappUrl()}
             target="_blank"

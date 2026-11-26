@@ -3,6 +3,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ClinicDoctors, ClinicProof, EmergencyTriage, HowItWorks, ReviewsAndFaq, WhyNurali } from "@/components/sections/EmergencyJourney";
 import { NossosTratamentos } from "@/components/sections/NossosTratamentos";
 import { UrgencyContact } from "@/components/sections/UrgencyContact";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Footer } from "@/components/sections/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { SeoMetadata } from "@/components/SeoMetadata";
@@ -19,6 +20,7 @@ export default function Home() {
       <ClinicProof />
       <ClinicDoctors />
       <NossosTratamentos />
+      <Testimonials />
       <ReviewsAndFaq />
       <UrgencyContact />
       <Footer />

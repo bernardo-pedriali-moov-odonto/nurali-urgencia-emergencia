@@ -52,9 +52,23 @@ export function SeoMetadata() {
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.address.street,
+          addressLocality: siteConfig.address.city,
+          addressRegion: siteConfig.address.region,
           ...(!isPlaceholder(siteConfig.address.zipCode) && { postalCode: siteConfig.address.zipCode }),
           addressCountry: "BR",
         },
+      }),
+      hasMap: siteConfig.address.mapsLink,
+      openingHoursSpecification: siteConfig.hours.map(({ days, time }) => {
+        const [opens, closes] = time.split(" às ");
+        return {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: days === "Sábado"
+            ? ["Saturday"]
+            : ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens,
+          closes,
+        };
       }),
     });
     document.head

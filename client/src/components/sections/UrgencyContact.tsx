@@ -1,8 +1,9 @@
 import { FormEvent, useState } from "react";
 import { ArrowRight, CheckCircle2, Clock3, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
-import { isPlaceholder, whatsappUrl } from "@/lib/site";
+import { whatsappUrl } from "@/lib/site";
 import { useCreateLead } from "@/hooks/use-leads";
+import "./LocationContact.css";
 
 const problems = ["Dor de dente", "Dente quebrado", "Prótese solta", "Inchaço / Inflamação", "Outro"];
 function formatPhone(value: string) {
@@ -32,8 +33,6 @@ export function UrgencyContact() {
     }, { onSuccess: () => setSuccess(true) });
   };
   const confirmation = `Olá! Acabei de enviar uma solicitação de encaixe pelo site da Nuráli.\n\nNome: ${name.trim()}\nWhatsApp: ${formatPhone(whatsapp)}\nProblema: ${treatment}\nQuando preciso: ${when === "today" ? "O quanto antes / Hoje" : "Nos próximos dias"}\n\nPode confirmar o próximo horário disponível?`;
-  const availableAddress = !isPlaceholder(siteConfig.address.street);
-
   return <section className="section contact-section" id="localizacao"><div className="section-wrap contact-layout">
     <div className="contact-form-panel" id="formulario">
       <p className="eyebrow eyebrow--gold">05 / Vamos cuidar disso</p>
@@ -47,7 +46,7 @@ export function UrgencyContact() {
       </div> : <><h2>Seu próximo passo, <em>sem demora.</em></h2><p className="contact-form-panel__intro">Deixe seus dados. A equipe recebe sua solicitação e você confirma o encaixe pelo WhatsApp.</p>
         <form className="urgency-form" onSubmit={onSubmit}>
           <label>Seu nome<input required minLength={2} maxLength={100} autoComplete="name" disabled={createLead.isPending} value={name} onChange={(event) => setName(event.target.value)} placeholder="Como podemos chamar você?" /></label>
-          <label>WhatsApp<input required type="tel" inputMode="numeric" autoComplete="tel" disabled={createLead.isPending} value={whatsapp} onChange={(event) => setWhatsapp(formatPhone(event.target.value))} placeholder="(11) 99999-9999" aria-describedby="phone-help" minLength={14} /></label>
+          <label>WhatsApp<input required type="tel" inputMode="numeric" autoComplete="tel" disabled={createLead.isPending} value={whatsapp} onChange={(event) => setWhatsapp(formatPhone(event.target.value))} placeholder="(45) 99999-9999" aria-describedby="phone-help" minLength={14} /></label>
           <span id="phone-help" className="sr-only">Informe um número de WhatsApp com DDD.</span>
           <label>Qual é o problema?<select disabled={createLead.isPending} value={treatment} onChange={(event) => setTreatment(event.target.value)}>{problems.map((problem) => <option key={problem}>{problem}</option>)}</select></label>
           <fieldset><legend>Quando precisa de atendimento?</legend><div className="urgency-options">
@@ -64,10 +63,11 @@ export function UrgencyContact() {
     </div>
     <aside className="location-card">
       <div className="location-card__head"><p className="eyebrow">Nuráli Odontologia</p><h3>Estamos aqui para <em>receber você.</em></h3></div>
-      <div className="location-card__detail"><MapPin size={18} /><div><strong>Endereço</strong><p>{siteConfig.address.street}</p><p>{siteConfig.address.neighborhoodCity}</p><p>{siteConfig.address.zipCode}</p></div></div>
-      <div className="location-card__detail"><Clock3 size={18} /><div><strong>Horários</strong>{siteConfig.hours.map(({ days, time }) => <p key={days}>{days} <span>{time}</span></p>)}</div></div>
-      <div className="location-card__detail"><Phone size={18} /><div><strong>Como chegar</strong><p>{siteConfig.address.parkingInfo}</p>{availableAddress && !isPlaceholder(siteConfig.address.mapsLink) && <a className="text-link" href={siteConfig.address.mapsLink} target="_blank" rel="noreferrer">Abrir no mapa <ArrowRight size={14} /></a>}</div></div>
-      {siteConfig.address.mapsEmbedUrl ? <iframe className="map-frame" src={siteConfig.address.mapsEmbedUrl} title="Mapa de localização da Nuráli" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : <div className="map-placeholder"><MapPin size={20} /><span>Mapa da clínica</span><small>O endereço e o mapa serão atualizados assim que as informações forem confirmadas.</small></div>}
+      <div className="location-card__detail"><span className="location-card__icon"><MapPin size={20} strokeWidth={1.5} /></span><div><strong>{siteConfig.address.unitName}</strong><p>{siteConfig.address.street}</p><p>{siteConfig.address.neighborhoodCity} – {siteConfig.address.zipCode}</p></div></div>
+      <div className="location-card__detail"><span className="location-card__icon"><Phone size={19} strokeWidth={1.5} /></span><div><strong>WhatsApp</strong><a className="location-card__phone" href={whatsappUrl()} target="_blank" rel="noreferrer">{siteConfig.whatsappDisplay}</a></div></div>
+      <div className="location-card__detail"><span className="location-card__icon"><Clock3 size={20} strokeWidth={1.5} /></span><div><strong>Atendimento</strong>{siteConfig.hours.map(({ days, time }) => <p key={days}>{days}: {time}</p>)}</div></div>
+      <iframe className="map-frame" src={siteConfig.address.mapsEmbedUrl} title="Mapa de localização da Nuráli" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+      <a className="location-card__map-link" href={siteConfig.address.mapsLink} target="_blank" rel="noreferrer">Abrir no Google Maps <ArrowRight size={14} /></a>
     </aside>
   </div></section>;
 }

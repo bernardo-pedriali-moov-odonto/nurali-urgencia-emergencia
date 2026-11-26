@@ -139,8 +139,6 @@ export function ClinicDoctors() {
 
 export function ReviewsAndFaq() {
   return <section className="section reviews-faq" id="duvidas"><div className="section-wrap">
-    <div className="review-note"><div><p className="eyebrow">Cuidado que se constrói com confiança</p><h2>Uma conversa direta. <em>Sem promessas vazias.</em></h2></div><p>Estamos reunindo avaliações autorizadas de pacientes. Esta área será atualizada quando houver depoimentos reais disponíveis.</p></div>
-    <div className="review-placeholders">{siteConfig.testimonials.map((item, index) => <article className="review-placeholder" key={item.context}><span>0{index + 1}</span><p>{item.quote}</p><small>{item.context}</small></article>)}</div>
-    <div className="faq-block"><div className="faq-title"><p className="eyebrow">Respostas objetivas</p><h2>Dúvidas de <em>emergência</em></h2><p>Se precisa de orientação agora, fale diretamente com a equipe.</p></div><div className="faq-list">{faqs.map(([question, answer], index) => <details className="faq-item" key={question} open={index === 0}><summary><span>{question}</span><span className="faq-item__plus">+</span></summary><p>{answer}</p></details>)}</div></div>
+    <div className="faq-block faq-block--standalone"><div className="faq-title"><p className="eyebrow">Respostas objetivas</p><h2>Dúvidas de <em>emergência</em></h2><p>Se precisa de orientação agora, fale diretamente com a equipe.</p></div><div className="faq-list">{faqs.map(([question, answer], index) => <details className="faq-item" key={question} open={index === 0}><summary><span>{question}</span><span className="faq-item__plus">+</span></summary><p>{answer}</p></details>)}</div></div>
   </div></section>;
 }
