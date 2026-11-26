@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "SWdH9-nI-qwmUCO4__fOZ"
+uri = "file://generated-artifacts/nurali-hospedagem-compartilhada.zip"
+type = "unspecified"
+title = "Site Nuráli — pacote para hospedagem compartilhada"
+description = "Pacote estático pronto para upload na pasta public_html da Hostinger, HostGator ou hospedagem Apache equivalente. Extraia o ZIP diretamente na pasta pública do domínio."
+logical_id = "cf50f247-a847-49da-963a-7e2e24efacc7"
+content_hash = "sha256:49e492d38f3d5c04775e603474e8c6e142337a58ecc9af19ae8d58780952ad13"
+size = 823943
+mtime_ms = 1795724528532
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:7cee97ff-e62f-476d-9e9b-8290da8779be/cf50f247-a847-49da-963a-7e2e24efacc7/7846214d-fbdb-452d-870d-2ee87f652bd0"
+storage_version_token = "1795724561193352"
+content_type = "application/octet-stream"

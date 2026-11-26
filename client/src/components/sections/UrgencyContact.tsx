@@ -1,30 +1,9 @@
-import { useState } from "react";
-import type { KeyboardEvent } from "react";
-import { Clock3, MapPin, Navigation, Phone, ExternalLink } from "lucide-react";
+import { Clock3, MapPin, Navigation, Phone } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { whatsappUrl } from "@/lib/site";
-import { SmartImage } from "./SmartImage";
 import "./LocationContact.css";
 
-type LocationTab = "street" | "map";
-
 export function UrgencyContact() {
-  const [activeTab, setActiveTab] = useState<LocationTab>("street");
-  const tabs: LocationTab[] = ["street", "map"];
-
-  const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const currentIndex = tabs.indexOf(activeTab);
-    let nextIndex = currentIndex;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (currentIndex + 1) % tabs.length;
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (currentIndex + tabs.length - 1) % tabs.length;
-    else if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = tabs.length - 1;
-    else return;
-    event.preventDefault();
-    setActiveTab(tabs[nextIndex]);
-    document.getElementById(`location-tab-${tabs[nextIndex]}`)?.focus();
-  };
-
   return (
     <section className="section contact-section" id="localizacao" aria-labelledby="location-heading">
       <div className="contact-layout">
@@ -73,27 +52,8 @@ export function UrgencyContact() {
         </article>
 
         <div className="location-visual">
-          <div className="location-tabs" role="tablist" aria-label="Visualização da localização">
-            <button id="location-tab-street" type="button" role="tab" aria-selected={activeTab === "street"} aria-controls="location-panel-street" tabIndex={activeTab === "street" ? 0 : -1} onClick={() => setActiveTab("street")} onKeyDown={onTabKeyDown}>Fachada (Street View)</button>
-            <button id="location-tab-map" type="button" role="tab" aria-selected={activeTab === "map"} aria-controls="location-panel-map" tabIndex={activeTab === "map" ? 0 : -1} onClick={() => setActiveTab("map")} onKeyDown={onTabKeyDown}>Mapa do Google</button>
-          </div>
-          <div id="location-panel-street" className="location-panel" role="tabpanel" aria-labelledby="location-tab-street" tabIndex={0} hidden={activeTab !== "street"}>
-              <div className="location-visual__frame">
-                {siteConfig.address.streetViewEmbedUrl ? (
-                  <iframe className="location-visual__embed" src={siteConfig.address.streetViewEmbedUrl} title="Google Street View da clínica Nuráli na Avenida José Maria de Brito, 1474" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-                ) : (
-                  <SmartImage
-                    src={siteConfig.address.streetViewImage}
-                    alt="Fachada da clínica Nuráli na Avenida José Maria de Brito, 1474"
-                    scene="Fotografia da fachada da unidade Nuráli em Foz do Iguaçu."
-                    className="location-visual__image"
-                  />
-                )}
-                <span className="location-visual__badge">Google Street View <span aria-hidden="true">·</span> Av. José Maria de Brito, 1474</span>
-                <a className="location-visual__external" href={siteConfig.address.streetViewLink} target="_blank" rel="noreferrer">Ver no Google Street View <ExternalLink size={14} aria-hidden="true" /></a>
-              </div>
-          </div>
-          <div id="location-panel-map" className="location-panel" role="tabpanel" aria-labelledby="location-tab-map" tabIndex={0} hidden={activeTab !== "map"}>
+          <h3 className="location-visual__title">Localização da Unidade</h3>
+          <div className="location-panel">
             <iframe className="location-visual__embed" src={siteConfig.address.mapsEmbedUrl} title="Mapa de localização da Nuráli em Foz do Iguaçu" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           </div>
         </div>

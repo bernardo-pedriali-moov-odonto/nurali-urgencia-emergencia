@@ -28,9 +28,3 @@ Os dados do corpo clínico e de responsabilidade técnica são mantidos em `site
 
 As imagens de galeria abrem em lightbox. Adicione somente fotos autorizadas e compatíveis com a identidade premium da clínica. Não utilizar fotografias de profissionais de outra clínica.
 
-## Fachada e Google Street View
-
-- `/public/images/clinica-streetview.jpg` — imagem horizontal em proporção **16:10**, salva em `client/public/images/clinica-streetview.jpg` e servida como `/images/clinica-streetview.jpg`.
-- A imagem ainda não foi fornecida. Até ela existir, o componente mostra um placeholder com o caminho esperado, sem simular uma fachada.
-- Para usar a visualização 360° interativa, preencha `siteConfig.address.streetViewEmbedUrl` com uma URL de incorporação do Google Street View. Quando preenchida, ela tem prioridade sobre a imagem.
-- `siteConfig.address.streetViewLink` controla o botão externo; o mapa convencional continua usando `mapsEmbedUrl` e `mapsLink`.
