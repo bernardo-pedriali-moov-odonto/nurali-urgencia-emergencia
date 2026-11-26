@@ -112,10 +112,10 @@ export function Treatments() {
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <FadeIn className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
           <span className="editorial-label mb-4 block">NOSSOS TRATAMENTOS</span>
-          <h2 className="section-title mb-5 text-[#3f3730]">
+          <h2 className="section-title mb-5 text-[#4A3E35]">
             Um cuidado inteiro, pensado para você.
           </h2>
-          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#3f3730]/75 md:text-lg">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#4A3E35]/75 md:text-lg">
             Diferentes procedimentos e especialidades trabalhando juntos para
             acompanhar seu tratamento em um só lugar.
           </p>
@@ -124,14 +124,14 @@ export function Treatments() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {treatments.map(({ title, description, icon: Icon }, index) => (
             <FadeIn key={title} delay={(index % 4) * 0.06} direction="up">
-              <article className="group h-full min-h-[190px] border border-[#3f3730]/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#B8874A]/50 hover:shadow-[0_16px_36px_rgba(63,55,48,0.08)] md:p-7">
+              <article className="group h-full min-h-[190px] border border-[#4A3E35]/10 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#C5A059]/50 hover:shadow-[0_16px_36px_rgba(107,90,78,0.1)] md:p-7">
                 <div className="mb-6 flex h-11 w-11 items-center justify-center border border-[#B8874A]/30 bg-[#EFDCB5]/35 text-[#9a6e3e] transition-colors group-hover:bg-[#EFDCB5]">
                   <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h3 className="mb-2 text-base font-medium text-[#3f3730]">
+                <h3 className="mb-2 text-base font-medium text-[#4A3E35]">
                   {title}
                 </h3>
-                <p className="text-xs leading-relaxed text-[#3f3730]/70 md:text-sm">
+                <p className="text-xs leading-relaxed text-[#4A3E35]/75 md:text-sm">
                   {description}
                 </p>
               </article>
@@ -140,7 +140,7 @@ export function Treatments() {
         </div>
 
         <FadeIn direction="up" className="mt-12">
-          <div className="flex flex-col items-start justify-between gap-6 rounded-[26px] bg-[#3f3730] p-8 md:flex-row md:items-center md:p-10">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-[26px] bg-[#6B5A4E] p-8 md:flex-row md:items-center md:p-10">
             <div>
               <h3 className="mb-2 text-2xl font-medium text-white">
                 Não sabe por onde começar?
@@ -153,7 +153,7 @@ export function Treatments() {
               href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 rounded-full bg-[#EFDCB5] px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3f3730] transition-colors hover:bg-white"
+              className="shrink-0 rounded-full bg-[#C5A059] px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3F342C] transition-colors hover:bg-[#B08C45]"
             >
               Falar com a equipe →
             </a>

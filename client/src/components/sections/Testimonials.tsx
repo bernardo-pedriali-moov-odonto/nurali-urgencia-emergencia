@@ -17,7 +17,7 @@ export function Testimonials() {
               <div>
                 <div className="testimonial-rating" aria-label={`Avaliação: ${testimonial.rating} de 5 estrelas`}>
                   {Array.from({ length: 5 }, (_, index) => (
-                    <Star key={index} size={16} fill="#C5A059" stroke="#C5A059" aria-hidden="true" />
+                    <Star key={index} size={16} fill="#E2C687" stroke="#E2C687" aria-hidden="true" />
                   ))}
                 </div>
                 <p className="testimonial-tag">{testimonial.tag}</p>

@@ -13,6 +13,9 @@ export const siteConfig = {
     zipCode: "85864-320",
     mapsLink: "https://www.google.com/maps/search/?api=1&query=Avenida+Jose+Maria+de+Brito+1474+Foz+do+Iguacu+PR+85864320",
     mapsEmbedUrl: "https://maps.google.com/maps?q=Avenida%20Jos%C3%A9%20Maria%20de%20Brito%201474,%20Foz%20do%20Igua%C3%A7u%20-%20PR&t=&z=16&ie=UTF8&iwloc=&output=embed",
+    streetViewImage: "/images/clinica-streetview.jpg",
+    streetViewEmbedUrl: "",
+    streetViewLink: "https://www.google.com/maps/search/?api=1&query=Avenida+Jose+Maria+de+Brito+1474+Foz+do+Iguacu+PR+85864320",
   },
   hours: [
     { days: "Segunda a Sexta", time: "08:00 às 19:00" },

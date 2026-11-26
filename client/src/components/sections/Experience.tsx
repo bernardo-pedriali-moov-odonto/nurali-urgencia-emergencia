@@ -33,12 +33,12 @@ export function Experience() {
           <FadeIn>
             <div className="max-w-md">
               <span className="editorial-label mb-5 block">POR QUE A NURÁLI?</span>
-              <h2 className="section-title mb-7 text-[#3f3730]">
+              <h2 className="section-title mb-7 text-[#4A3E35]">
                 Uma experiência pensada{" "}
                 <span className="display-serif font-light italic">do início ao fim.</span>
               </h2>
               <div className="mb-8 h-px w-10 bg-[#EFDCB5]" />
-              <p className="mb-8 text-sm leading-relaxed text-[#3f3730]/75 md:text-base">
+              <p className="mb-8 text-sm leading-relaxed text-[#4A3E35]/75 md:text-base">
                 Atendimento direto, diagnóstico cuidadoso e materiais de procedência.
                 A tecnologia ajuda a planejar com precisão; cada plano e número de
                 sessões é definido conforme a avaliação clínica.
@@ -47,29 +47,29 @@ export function Experience() {
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-[#EFDCB5] px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3f3730] transition-colors hover:bg-[#3f3730] hover:text-white"
+                className="inline-flex items-center rounded-full bg-[#C5A059] px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#3F342C] transition-colors hover:bg-[#5A4B40] hover:text-white"
               >
                 Agendar avaliação
               </a>
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 border-t border-[#3f3730]/15 sm:grid-cols-2 sm:border-l">
+          <div className="grid grid-cols-1 border-t border-[#4A3E35]/15 sm:grid-cols-2 sm:border-l">
             {highlights.map((highlight, index) => {
               const Icon = highlight.icon;
 
               return (
                 <FadeIn key={highlight.title} delay={index * 0.1} direction="up">
                   <article
-                      className={`min-h-[190px] border-b border-[#3f3730]/15 p-6 sm:min-h-[205px] sm:p-8 ${
+                      className={`min-h-[190px] border-b border-[#4A3E35]/15 p-6 sm:min-h-[205px] sm:p-8 ${
                       index % 2 === 0 ? "sm:border-r" : ""
                     }`}
                   >
-                    <div className="mb-5 flex h-8 w-8 items-center justify-center border border-[#EFDCB5] bg-[#EFDCB5] text-[#3f3730]">
+                    <div className="mb-5 flex h-8 w-8 items-center justify-center border border-[#C5A059] bg-[#C5A059] text-[#3F342C]">
                       <Icon size={15} strokeWidth={1.5} />
                     </div>
-                    <h3 className="mb-2 text-base font-medium text-[#3f3730]">{highlight.title}</h3>
-                    <p className="max-w-xs text-xs leading-relaxed text-[#3f3730]/75">{highlight.text}</p>
+                    <h3 className="mb-2 text-base font-medium text-[#4A3E35]">{highlight.title}</h3>
+                    <p className="max-w-xs text-xs leading-relaxed text-[#4A3E35]/75">{highlight.text}</p>
                   </article>
                 </FadeIn>
               );

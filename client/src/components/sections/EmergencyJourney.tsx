@@ -91,7 +91,7 @@ export function ClinicProof() {
       </div>
     </div>
     {selected !== null && <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-[90] bg-black/80" />
+      <Dialog.Overlay className="fixed inset-0 z-[90] bg-[rgba(90,75,64,0.84)]" />
       <Dialog.Content className="lightbox" aria-describedby={undefined} onClick={() => setSelected(null)} onCloseAutoFocus={(event) => { event.preventDefault(); lastTrigger.current?.focus(); }}>
         <Dialog.Title className="sr-only">Imagem ampliada: {siteConfig.gallery[selected].title}</Dialog.Title>
         <Dialog.Close className="lightbox__close" aria-label="Fechar imagem"><X /></Dialog.Close>

@@ -86,7 +86,7 @@ function VerticalComparison({ before, after, label }: ComparisonProps) {
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
         onKeyDown={handleKeyDown}
-        className={`relative aspect-[2/1] touch-none select-none overflow-hidden rounded-[22px] border border-[#EFDCB5]/20 bg-[#171411] outline-none ring-offset-4 ring-offset-[#211d19] transition focus-visible:ring-2 focus-visible:ring-[#EFDCB5] ${
+        className={`relative aspect-[2/1] touch-none select-none overflow-hidden rounded-[22px] border border-[#E2C687]/30 bg-[#7A685B] outline-none ring-offset-4 ring-offset-[#6B5A4E] transition focus-visible:ring-2 focus-visible:ring-[#E2C687] ${
           dragging ? "cursor-grabbing" : "cursor-row-resize"
         }`}
       >
@@ -118,21 +118,21 @@ function VerticalComparison({ before, after, label }: ComparisonProps) {
           />
         </div>
 
-        <span className="absolute left-4 top-4 rounded-full bg-[#211d19]/75 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#EFEEEB] backdrop-blur-sm">
+        <span className="absolute left-4 top-4 rounded-full bg-[#5A4B40]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#F9F8F6] backdrop-blur-sm">
           Antes
         </span>
-        <span className="absolute right-4 top-4 rounded-full border border-[#EFDCB5]/70 bg-[#211d19]/80 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#EFDCB5] backdrop-blur-sm">
+        <span className="absolute right-4 top-4 rounded-full border border-[#E2C687]/70 bg-[#5A4B40]/90 px-3 py-1.5 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#E2C687] backdrop-blur-sm">
           {label}
         </span>
-        <span className="absolute bottom-4 right-4 rounded-full bg-[#EFDCB5] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#3f3730]">
+        <span className="absolute bottom-4 right-4 rounded-full bg-[#C5A059] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#3F342C]">
           Depois
         </span>
 
         <div
-          className="pointer-events-none absolute inset-x-0 z-10 h-px bg-[#EFDCB5] shadow-[0_0_18px_rgba(239,220,181,0.65)]"
+          className="pointer-events-none absolute inset-x-0 z-10 h-px bg-[#E2C687] shadow-[0_0_18px_rgba(226,198,135,0.5)]"
           style={{ top: `${position}%` }}
         >
-          <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#EFDCB5] bg-[#EFDCB5] text-[#3f3730] shadow-[0_8px_24px_rgba(33,29,25,0.28)]">
+          <span className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#C5A059] bg-[#C5A059] text-[#3F342C] shadow-[0_8px_24px_rgba(90,75,64,0.24)]">
             <ChevronsUpDown size={18} strokeWidth={1.5} />
           </span>
         </div>
@@ -144,15 +144,15 @@ function VerticalComparison({ before, after, label }: ComparisonProps) {
 
 export function BeforeAfter() {
   return (
-    <section id="results" data-nav-theme="dark" className="bg-[#211d19] py-24 text-[#EFEEEB] md:py-32">
+    <section id="results" data-nav-theme="dark" className="bg-[#6B5A4E] py-24 text-[#F9F8F6] md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
         <FadeIn className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#EFDCB5]">
+          <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#E2C687]">
             Transformações reais
           </span>
           <h2 className="display-serif mt-4 text-4xl font-normal leading-[1.05] text-[#EFEEEB] md:text-6xl">
             Arraste para ver
-            <span className="block italic text-[#EFDCB5]">cada resultado.</span>
+            <span className="block italic text-[#E2C687]">cada resultado.</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#EFEEEB]/65 md:text-base">
             Mova a divisão para cima ou para baixo e compare cada transformação.

@@ -24,14 +24,14 @@
 
 .clinic-doctors-heading h2 {
   margin: 0;
-  color: #22201d;
+  color: #4A3E35;
   font-size: clamp(1.8rem, 3.2vw, 2.55rem);
   font-weight: 450;
   line-height: 1.08;
 }
 
 .clinic-doctors-heading h2 em {
-  color: #9e7f3e;
+  color: #B08C45;
   font-family: var(--font-display);
   font-weight: 400;
 }
@@ -49,7 +49,7 @@
   min-width: 0;
   grid-template-columns: minmax(128px, 0.56fr) minmax(0, 1fr);
   overflow: hidden;
-  border: 1px solid rgba(28, 26, 24, 0.1);
+  border: 1px solid rgba(107, 90, 78, 0.12);
   border-radius: 14px;
   background: #fcfbf9;
 }
@@ -80,7 +80,7 @@
 
 .clinic-doctor-card__identity h3 {
   margin: 0 0 4px;
-  color: #22201d;
+  color: #4A3E35;
   font-size: 20px;
   font-weight: 550;
   letter-spacing: -0.035em;
@@ -139,7 +139,7 @@
 
 .treatments-eyebrow {
   margin: 0 0 13px;
-  color: #bfa05e;
+  color: #C5A059;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -148,7 +148,7 @@
 
 .treatments-heading h2 {
   margin: 0;
-  color: #22201d;
+  color: #4A3E35;
   font-size: 30px;
   font-weight: 300;
   line-height: 1.12;
@@ -182,9 +182,9 @@
   border: 1px solid rgba(230, 224, 213, 0.6);
   border-radius: 16px;
   background: #fff;
-  color: #22201d;
+  color: #4A3E35;
   text-decoration: none;
-  box-shadow: 0 3px 12px rgba(46, 39, 28, 0.035);
+  box-shadow: 0 3px 12px rgba(107, 90, 78, 0.045);
   transition: transform 220ms ease;
 }
 
@@ -192,7 +192,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: #bfa05e;
+  background: #C5A059;
   content: "";
   opacity: 0;
   transition: opacity 220ms ease;
@@ -201,7 +201,7 @@
 .treatment-card:hover,
 .treatment-card:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(46, 39, 28, 0.09);
+  box-shadow: 0 10px 25px rgba(107, 90, 78, 0.12);
 }
 
 .treatment-card:hover::before,
@@ -211,18 +211,18 @@
 
 .treatment-card:focus-visible,
 .treatments-conversion a:focus-visible {
-  outline: 2px solid #9e7f3e;
+  outline: 2px solid #B08C45;
   outline-offset: 4px;
 }
 
 .treatment-card__icon {
   margin-bottom: 17px;
-  color: #bfa05e;
+  color: #C5A059;
 }
 
 .treatment-card h3 {
   margin: 0 0 8px;
-  color: #22201d;
+  color: #4A3E35;
   font-size: 17px;
   font-weight: 550;
   letter-spacing: -0.025em;
@@ -244,7 +244,7 @@
   justify-content: center;
   padding: 28px;
   border-radius: 16px;
-  background: #22201e;
+  background: #6B5A4E;
   color: #fff;
   text-align: center;
 }
@@ -259,7 +259,7 @@
 
 .treatments-conversion p {
   margin: 9px 0 0;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -273,8 +273,8 @@
   margin-top: 20px;
   padding: 0 24px;
   border-radius: 999px;
-  background: #c5a059;
-  color: #fff;
+  background: #C5A059;
+  color: #3F342C;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -284,7 +284,7 @@
 
 .treatments-conversion a:hover {
   transform: translateY(-1px);
-  background: #b08c45;
+  background: #B08C45;
 }
 
 @media (min-width: 640px) {

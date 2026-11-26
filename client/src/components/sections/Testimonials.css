@@ -1,6 +1,6 @@
 .testimonials-section {
   padding: 80px 0;
-  background: #22211f;
+  background: #6B5A4E;
   color: #f9f8f6;
 }
 
@@ -16,7 +16,7 @@
 
 .testimonials-eyebrow {
   margin: 0;
-  color: #c5a059;
+  color: #E2C687;
   font-size: 12px;
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -33,7 +33,7 @@
 
 .testimonials-heading > p:last-child {
   margin: 16px 0 0;
-  color: rgba(255, 255, 255, .75);
+  color: rgba(255, 255, 255, .84);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -52,15 +52,16 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 32px;
-  border: 1px solid rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .15);
   border-radius: 16px;
-  background: #2a2826;
-  transition: border-color 220ms ease, transform 220ms ease;
+  background: #7A685B;
+  transition: border-color 220ms ease, transform 220ms ease, background-color 220ms ease;
 }
 
 .testimonial-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(197, 160, 89, .4);
+  border-color: rgba(226, 198, 135, .6);
+  background: #806e61;
 }
 
 .testimonial-rating {
@@ -70,7 +71,7 @@
 
 .testimonial-tag {
   margin: 17px 0;
-  color: #c5a059;
+  color: #E2C687;
   font-size: 11px;
   letter-spacing: .14em;
   line-height: 1.5;
@@ -101,8 +102,8 @@
   flex: 0 0 44px;
   place-items: center;
   border-radius: 50%;
-  background: #433c31;
-  color: #d4b87a;
+  background: #5A4B40;
+  color: #E2C687;
   font-size: 14px;
   font-weight: 500;
 }
@@ -117,7 +118,7 @@
 
 .testimonial-author__role {
   margin: 2px 0 0;
-  color: rgba(255, 255, 255, .6);
+  color: rgba(255, 255, 255, .84);
   font-size: 10px;
   letter-spacing: .14em;
   line-height: 1.5;

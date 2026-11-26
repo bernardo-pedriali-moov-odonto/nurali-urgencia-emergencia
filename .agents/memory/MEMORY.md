@@ -1,2 +1,2 @@
 - [Tratamentos complementares](treatment-scroll-rail.md) — usar a grade solicitada de sete serviços e um cartão de contato; urgência continua prioritária no topo.
-- [Identidade visual Nuráli](nurali-brand-guidelines.md) — foco em urgências, mantendo a paleta premium, fontes atuais e logos oficiais, sem estética alarmista.
+- [Identidade visual Nuráli](nurali-brand-guidelines.md) — urgência com paleta taupe, fontes e logos oficiais; conversão direta por WhatsApp/telefone, sem cadastro.
