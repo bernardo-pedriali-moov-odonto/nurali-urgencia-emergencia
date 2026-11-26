@@ -15,6 +15,7 @@ export function Navbar() {
           else { image.style.display = "none"; image.nextElementSibling?.removeAttribute("hidden"); }
         }} />
         <span hidden>Nuráli</span>
+        <img className="brand-mark__star" src="/brand/simbolo-estrela.jpg" alt="" aria-hidden="true" width={42} height={42} />
       </a>
       <nav className="site-nav__links" aria-label="Navegação principal">
         {links.map(([name, href]) => <a key={href} href={href}>{name}</a>)}
