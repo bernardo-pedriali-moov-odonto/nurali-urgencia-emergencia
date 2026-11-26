@@ -1,3 +1,4 @@
+import "./ClinicAndTreatments.css";
 import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowDownRight, ArrowRight, Check, Clock3, HeartPulse, Layers3, ScanLine, ShieldCheck, Sparkles, X } from "lucide-react";
@@ -80,27 +81,13 @@ export function ClinicProof() {
   return <Dialog.Root open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}><section className="section clinic-section">
     <div className="section-wrap">
       <div className="section-heading section-heading--split"><div><p className="eyebrow">04 / Um espaço preparado</p><h2>Estrutura que ajuda a <em>resolver.</em></h2></div><p>Equipamentos e materiais escolhidos para um diagnóstico preciso e um atendimento seguro.</p></div>
-      <div className="clinic-layout">
+      <div className="clinic-gallery-layout">
         <div className="gallery-grid">
           {siteConfig.gallery.map((image, index) => <Dialog.Trigger asChild key={image.src}><button className={`gallery-item gallery-item--${index + 1}`} type="button" onClick={(event) => { lastTrigger.current = event.currentTarget; setSelected(index); }} aria-label={`Ampliar imagem: ${image.title}`}>
             <SmartImage src={image.src} alt={image.title} scene={image.scene} className="gallery-item__image" />
             <span className="gallery-item__caption">{image.title}<ArrowDownRight size={15} /></span>
           </button></Dialog.Trigger>)}
         </div>
-        <aside className="director-card">
-          <div className="team-portraits" aria-label="Equipe Nuráli">
-            {siteConfig.doctors.map((doctor) => <figure key={doctor.id}>
-              <SmartImage src={doctor.photo} alt={`Retrato de ${doctor.name}, da equipe Nuráli`} scene={`Retrato profissional de ${doctor.name}`} />
-              <figcaption>
-                <h3>{doctor.name}</h3>
-                <p className="team-portraits__role">{doctor.role}</p>
-                <p className="team-portraits__cro">{doctor.cro}{doctor.croIsPlaceholder && " · número provisório"}</p>
-                <p className="team-portraits__specialty">{doctor.specialty}</p>
-                <p className="team-portraits__bio">{doctor.shortBio}</p>
-              </figcaption>
-            </figure>)}
-          </div>
-        </aside>
       </div>
     </div>
     {selected !== null && <Dialog.Portal>
@@ -117,11 +104,37 @@ export function ClinicProof() {
   </section></Dialog.Root>;
 }
 
-export function ContinuedCare() {
-  return <section className="continued-section"><div className="section-wrap continued-wrap">
-    <div><p className="eyebrow">Depois do cuidado imediato</p><h2>Além da urgência: <em>acompanhamento completo na mesma clínica</em></h2></div>
-    <div className="continued-side"><div className="treatment-chips">{siteConfig.treatments.map((treatment) => <span key={treatment}>{treatment}</span>)}</div><a className="text-link" href={whatsappUrl(siteConfig.whatsappMessages.default)} target="_blank" rel="noreferrer">Agendar avaliação completa <ArrowRight size={16} /></a></div>
-  </div></section>;
+export function ClinicDoctors() {
+  return <section className="clinic-doctors-section" aria-labelledby="clinic-doctors-title">
+    <div className="clinic-doctors-wrap">
+      <div className="clinic-doctors-heading">
+        <p className="eyebrow">Conheça nossa equipe</p>
+        <h2 id="clinic-doctors-title">Cuidado conduzido por <em>especialistas.</em></h2>
+      </div>
+      <div className="clinic-doctors-grid">
+        {siteConfig.doctors.map((doctor) => <article className="clinic-doctor-card" key={doctor.id}>
+          <SmartImage
+            src={doctor.photo}
+            alt={`Retrato de ${doctor.name}, da equipe Nuráli`}
+            scene={`Retrato profissional de ${doctor.name}`}
+            className="clinic-doctor-card__photo"
+          />
+          <div className="clinic-doctor-card__content">
+            <div className="clinic-doctor-card__identity">
+              <div>
+                <h3>{doctor.name}</h3>
+                <p className="clinic-doctor-card__cro">{doctor.cro}{doctor.croIsPlaceholder && " · número provisório"}</p>
+              </div>
+              {doctor.role === "Responsável Técnico" && <span className="clinic-doctor-card__badge">{doctor.role}</span>}
+            </div>
+            {doctor.role !== "Responsável Técnico" && <p className="clinic-doctor-card__role">{doctor.role}</p>}
+            <p className="clinic-doctor-card__specialty">{doctor.specialty}</p>
+            <p className="clinic-doctor-card__bio">{doctor.shortBio}</p>
+          </div>
+        </article>)}
+      </div>
+    </div>
+  </section>;
 }
 
 export function ReviewsAndFaq() {

@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
-import { ContinuedCare, ClinicProof, EmergencyTriage, HowItWorks, ReviewsAndFaq, WhyNurali } from "@/components/sections/EmergencyJourney";
+import { ClinicDoctors, ClinicProof, EmergencyTriage, HowItWorks, ReviewsAndFaq, WhyNurali } from "@/components/sections/EmergencyJourney";
+import { NossosTratamentos } from "@/components/sections/NossosTratamentos";
 import { UrgencyContact } from "@/components/sections/UrgencyContact";
 import { Footer } from "@/components/sections/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -16,7 +17,8 @@ export default function Home() {
       <HowItWorks />
       <WhyNurali />
       <ClinicProof />
-      <ContinuedCare />
+      <ClinicDoctors />
+      <NossosTratamentos />
       <ReviewsAndFaq />
       <UrgencyContact />
       <Footer />

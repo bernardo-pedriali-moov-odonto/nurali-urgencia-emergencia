@@ -1,0 +1,374 @@
+.clinic-gallery-layout {
+  width: 100%;
+}
+
+.clinic-doctors-section {
+  padding: 54px 0 66px;
+  background: #f7f5f1;
+}
+
+.clinic-doctors-wrap,
+.treatments-wrap {
+  width: min(1200px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.clinic-doctors-heading {
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.clinic-doctors-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.clinic-doctors-heading h2 {
+  margin: 0;
+  color: #22201d;
+  font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+  font-weight: 450;
+  line-height: 1.08;
+}
+
+.clinic-doctors-heading h2 em {
+  color: #9e7f3e;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.clinic-doctors-grid {
+  display: grid;
+  max-width: 1024px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-inline: auto;
+}
+
+.clinic-doctor-card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(128px, 0.56fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(28, 26, 24, 0.1);
+  border-radius: 14px;
+  background: #fcfbf9;
+}
+
+.clinic-doctor-card__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 208px;
+  object-fit: cover;
+  object-position: center top;
+  background: #eee9df;
+}
+
+.clinic-doctor-card__content {
+  align-self: center;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.clinic-doctor-card__identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.clinic-doctor-card__identity h3 {
+  margin: 0 0 4px;
+  color: #22201d;
+  font-size: 20px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+}
+
+.clinic-doctor-card__cro,
+.clinic-doctor-card__role,
+.clinic-doctor-card__specialty,
+.clinic-doctor-card__bio {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.clinic-doctor-card__cro {
+  color: #756d64;
+}
+
+.clinic-doctor-card__role,
+.clinic-doctor-card__specialty {
+  color: #8c7040;
+}
+
+.clinic-doctor-card__specialty {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.clinic-doctor-card__bio {
+  margin-top: 9px;
+  color: #625c54;
+}
+
+.clinic-doctor-card__badge {
+  padding: 5px 9px;
+  border: 1px solid rgba(191, 160, 94, 0.38);
+  border-radius: 999px;
+  color: #806a40;
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.treatments-section {
+  padding: 64px 0;
+  background: #f4f1ec;
+}
+
+.treatments-heading {
+  max-width: 720px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.treatments-eyebrow {
+  margin: 0 0 13px;
+  color: #bfa05e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.treatments-heading h2 {
+  margin: 0;
+  color: #22201d;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.treatments-subtitle {
+  max-width: 650px;
+  margin: 13px auto 0;
+  color: #5e584f;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.treatments-grid {
+  display: grid;
+  max-width: 1152px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-inline: auto;
+}
+
+.treatment-card {
+  position: relative;
+  display: flex;
+  min-height: 196px;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid rgba(230, 224, 213, 0.6);
+  border-radius: 16px;
+  background: #fff;
+  color: #22201d;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(46, 39, 28, 0.035);
+  transition: transform 220ms ease;
+}
+
+.treatment-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: #bfa05e;
+  content: "";
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.treatment-card:hover,
+.treatment-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(46, 39, 28, 0.09);
+}
+
+.treatment-card:hover::before,
+.treatment-card:focus-visible::before {
+  opacity: 1;
+}
+
+.treatment-card:focus-visible,
+.treatments-conversion a:focus-visible {
+  outline: 2px solid #9e7f3e;
+  outline-offset: 4px;
+}
+
+.treatment-card__icon {
+  margin-bottom: 17px;
+  color: #bfa05e;
+}
+
+.treatment-card h3 {
+  margin: 0 0 8px;
+  color: #22201d;
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+
+.treatment-card p {
+  max-width: 340px;
+  margin: 0;
+  color: #5e584f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.treatments-conversion {
+  display: flex;
+  min-height: 196px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  border-radius: 16px;
+  background: #22201e;
+  color: #fff;
+  text-align: center;
+}
+
+.treatments-conversion h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 450;
+  letter-spacing: -0.035em;
+}
+
+.treatments-conversion p {
+  margin: 9px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.treatments-conversion a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #c5a059;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: transform 180ms ease;
+}
+
+.treatments-conversion a:hover {
+  transform: translateY(-1px);
+  background: #b08c45;
+}
+
+@media (min-width: 640px) {
+  .treatments-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .treatments-heading h2 {
+    font-size: 36px;
+  }
+  .treatments-subtitle {
+    font-size: 16px;
+  }
+  .clinic-doctors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clinic-doctors-grid {
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .treatments-section {
+    padding: 80px 0;
+  }
+
+  .treatments-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .treatments-conversion {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .clinic-doctors-wrap,
+  .treatments-wrap {
+    width: calc(100% - 40px);
+  }
+
+  .clinic-doctor-card {
+    grid-template-columns: minmax(102px, 0.42fr) minmax(0, 1fr);
+  }
+
+  .clinic-doctor-card__photo {
+    min-height: 195px;
+  }
+
+  .clinic-doctor-card__content {
+    padding: 17px;
+  }
+
+  .clinic-doctor-card__identity h3 {
+    font-size: 18px;
+  }
+
+  .treatments-section {
+    padding: 64px 0;
+  }
+
+}
+
+@media (max-width: 420px) {
+  .clinic-doctor-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+
+  .clinic-doctor-card__content {
+    padding: 14px 12px;
+  }
+
+  .clinic-doctor-card__badge {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .treatment-card,
+  .treatment-card::before,
+  .treatments-conversion a {
+    transition: none;
+  }
+}

@@ -18,7 +18,7 @@ export const siteConfig = {
   ],
   legal: {
     croClinic: "[PLACEHOLDER: CRO-PR CL-00000]",
-    technicalDirector: "Dr. Mohamed — Responsável Técnico | CRO-PR 000 [PLACEHOLDER]",
+    technicalDirector: "Responsável Técnico: Dr. Mohamed — CRO-PR 000", // PLACEHOLDER: substituir pelo CRO definitivo
   },
   doctors: [
     {
@@ -37,7 +37,7 @@ export const siteConfig = {
       role: "Corpo Clínico",
       cro: "CRO-PR 36185",
       croIsPlaceholder: false,
-      specialty: "Especialista em HOF (Harmonização Orofacial)",
+      specialty: "Especialista em HOF",
       shortBio: "Especialista em Harmonização Orofacial e cuidado odontológico humanizado, aliando materiais de alta performance, precisão técnica e resultados naturais.",
       photo: "/images/equipe-dr-hania.webp",
     },
