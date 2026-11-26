@@ -89,12 +89,17 @@ export function ClinicProof() {
         </div>
         <aside className="director-card">
           <div className="team-portraits" aria-label="Equipe Nuráli">
-            {siteConfig.team.map((member) => <figure key={member.image}>
-              <SmartImage src={member.image} alt={`Retrato de ${member.name}, da equipe Nuráli`} scene={`Retrato profissional de ${member.name}`} />
-              <figcaption>{member.name}</figcaption>
+            {siteConfig.doctors.map((doctor) => <figure key={doctor.id}>
+              <SmartImage src={doctor.photo} alt={`Retrato de ${doctor.name}, da equipe Nuráli`} scene={`Retrato profissional de ${doctor.name}`} />
+              <figcaption>
+                <h3>{doctor.name}</h3>
+                <p className="team-portraits__role">{doctor.role}</p>
+                <p className="team-portraits__cro">{doctor.cro}{doctor.croIsPlaceholder && " · número provisório"}</p>
+                <p className="team-portraits__specialty">{doctor.specialty}</p>
+                <p className="team-portraits__bio">{doctor.shortBio}</p>
+              </figcaption>
             </figure>)}
           </div>
-          <div className="director-card__content"><p className="eyebrow">Responsabilidade técnica</p><h3>{siteConfig.legal.technicalName}</h3><p>{siteConfig.legal.technicalCro}</p><span>{siteConfig.legal.specialties}</span></div>
         </aside>
       </div>
     </div>

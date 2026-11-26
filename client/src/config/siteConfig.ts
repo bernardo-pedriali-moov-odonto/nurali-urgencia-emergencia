@@ -17,15 +17,30 @@ export const siteConfig = {
     { days: "Sábado", time: "[PLACEHOLDER: 08h às 13h]" },
   ],
   legal: {
-    croClinic: "[PLACEHOLDER: CRO-SP CL-00000]",
-    technicalDirector: "[PLACEHOLDER: Dr(a). Nome Completo — CRO-SP 000000]",
-    technicalName: "[PLACEHOLDER: Nome do(a) responsável técnico(a)]",
-    technicalCro: "[PLACEHOLDER: CRO-SP 000000]",
-    specialties: "[PLACEHOLDER: Especialidades e qualificações]",
+    croClinic: "[PLACEHOLDER: CRO-PR CL-00000]",
+    technicalDirector: "Dr. Mohamed — Responsável Técnico | CRO-PR 000 [PLACEHOLDER]",
   },
-  team: [
-    { name: "Dr. Mohamed", image: "/images/equipe-dr-mohamed.webp" },
-    { name: "Dra. Hania", image: "/images/equipe-dr-hania.webp" },
+  doctors: [
+    {
+      id: "dr-mohamed",
+      name: "Dr. Mohamed",
+      role: "Responsável Técnico",
+      cro: "CRO-PR 000", // PLACEHOLDER: substituir pelo número definitivo
+      croIsPlaceholder: true,
+      specialty: "Implantodontista",
+      shortBio: "Responsável técnico da clínica, com atuação focada em implantodontia, resolução ágil de urgências e procedimentos seguros com equipamentos de ponta.",
+      photo: "/images/equipe-dr-mohamed.webp",
+    },
+    {
+      id: "dra-hanin",
+      name: "Dra. Hanin",
+      role: "Corpo Clínico",
+      cro: "CRO-PR 36185",
+      croIsPlaceholder: false,
+      specialty: "Especialista em HOF (Harmonização Orofacial)",
+      shortBio: "Especialista em Harmonização Orofacial e cuidado odontológico humanizado, aliando materiais de alta performance, precisão técnica e resultados naturais.",
+      photo: "/images/equipe-dr-hania.webp",
+    },
   ],
   gallery: [
     {

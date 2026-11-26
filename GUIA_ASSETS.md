@@ -22,8 +22,8 @@ As fotos enviadas foram otimizadas em WebP e estão em uso:
 - `/public/images/estrutura-equipamentos.webp` — equipamentos odontológicos.
 - `/public/images/estrutura-recepcao.webp` — equipe na recepção da Nuráli.
 - `/public/images/equipe-dr-mohamed.webp` — retrato do Dr. Mohamed.
-- `/public/images/equipe-dr-hania.webp` — retrato da Dra. Hania.
+- `/public/images/equipe-dr-hania.webp` — retrato da Dra. Hanin (nome original do arquivo preservado).
 
-Os dados de responsabilidade técnica continuam separados das fotos da equipe e aguardam confirmação; não inferir registro profissional ou função técnica a partir das imagens.
+Os dados do corpo clínico e de responsabilidade técnica são mantidos em `siteConfig.doctors` e `siteConfig.legal`. O CRO do Dr. Mohamed e o registro da clínica ainda são provisórios e devem ser substituídos pelos números definitivos antes da publicação.
 
 As imagens de galeria abrem em lightbox. Adicione somente fotos autorizadas e compatíveis com a identidade premium da clínica. Não utilizar fotografias de profissionais de outra clínica.
