@@ -23,20 +23,23 @@ export const siteConfig = {
     technicalCro: "[PLACEHOLDER: CRO-SP 000000]",
     specialties: "[PLACEHOLDER: Especialidades e qualificações]",
   },
-  doctorImage: "/images/equipe-principal.jpg",
+  team: [
+    { name: "Dr. Mohamed", image: "/images/equipe-dr-mohamed.webp" },
+    { name: "Dra. Hania", image: "/images/equipe-dr-hania.webp" },
+  ],
   gallery: [
     {
-      src: "/images/estrutura-consultorio.jpg",
+      src: "/images/estrutura-consultorio.webp",
       title: "Consultório",
       scene: "Foto ampla do consultório, com iluminação natural e acabamento acolhedor",
     },
     {
-      src: "/images/estrutura-equipamentos.jpg",
+      src: "/images/estrutura-equipamentos.webp",
       title: "Equipamentos",
       scene: "Detalhe dos equipamentos odontológicos modernos utilizados no diagnóstico",
     },
     {
-      src: "/images/estrutura-recepcao.jpg",
+      src: "/images/estrutura-recepcao.webp",
       title: "Recepção",
       scene: "Recepção da clínica organizada, confortável e com identidade Nuráli",
     },

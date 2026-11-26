@@ -16,11 +16,14 @@ Utilize os arquivos oficiais existentes em `/public/brand/`. Não redesenhe a ma
 
 ## Galeria e equipe
 
-Os componentes mostram placeholders informativos até os arquivos serem fornecidos:
+As fotos enviadas foram otimizadas em WebP e estão em uso:
 
-- `/public/images/estrutura-consultorio.jpg` — consultório, iluminação natural e acabamento acolhedor.
-- `/public/images/estrutura-equipamentos.jpg` — equipamentos modernos usados no diagnóstico.
-- `/public/images/estrutura-recepcao.jpg` — recepção confortável, organizada e com identidade Nuráli.
-- `/public/images/equipe-principal.jpg` — retrato profissional da equipe principal / responsável técnico.
+- `/public/images/estrutura-consultorio.webp` — consultório.
+- `/public/images/estrutura-equipamentos.webp` — equipamentos odontológicos.
+- `/public/images/estrutura-recepcao.webp` — equipe na recepção da Nuráli.
+- `/public/images/equipe-dr-mohamed.webp` — retrato do Dr. Mohamed.
+- `/public/images/equipe-dr-hania.webp` — retrato da Dra. Hania.
+
+Os dados de responsabilidade técnica continuam separados das fotos da equipe e aguardam confirmação; não inferir registro profissional ou função técnica a partir das imagens.
 
 As imagens de galeria abrem em lightbox. Adicione somente fotos autorizadas e compatíveis com a identidade premium da clínica. Não utilizar fotografias de profissionais de outra clínica.

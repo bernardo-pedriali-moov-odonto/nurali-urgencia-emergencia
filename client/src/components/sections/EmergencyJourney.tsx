@@ -88,7 +88,12 @@ export function ClinicProof() {
           </button></Dialog.Trigger>)}
         </div>
         <aside className="director-card">
-          <div className="director-card__image"><SmartImage src={siteConfig.doctorImage} alt="Responsável técnico da clínica" scene="Retrato profissional da equipe principal da clínica, em ambiente claro e acolhedor" /></div>
+          <div className="team-portraits" aria-label="Equipe Nuráli">
+            {siteConfig.team.map((member) => <figure key={member.image}>
+              <SmartImage src={member.image} alt={`Retrato de ${member.name}, da equipe Nuráli`} scene={`Retrato profissional de ${member.name}`} />
+              <figcaption>{member.name}</figcaption>
+            </figure>)}
+          </div>
           <div className="director-card__content"><p className="eyebrow">Responsabilidade técnica</p><h3>{siteConfig.legal.technicalName}</h3><p>{siteConfig.legal.technicalCro}</p><span>{siteConfig.legal.specialties}</span></div>
         </aside>
       </div>
