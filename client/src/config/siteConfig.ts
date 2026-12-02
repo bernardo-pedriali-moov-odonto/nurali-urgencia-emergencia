@@ -88,30 +88,32 @@ export const siteConfig = {
     "Facetas",
     "Harmonização Facial",
   ],
-  // PLACEHOLDER_REVIEW_REAL: substituir pelos textos literais das avaliações reais da Nuráli no Google
   testimonials: [
     {
-      id: "PLACEHOLDER_REVIEW_REAL_1",
-      author: "PLACEHOLDER_REVIEW_REAL",
+      id: "google-review-caren-medeiros",
+      author: "Caren Medeiros",
       rating: 5,
-      dateLabel: "PLACEHOLDER_REVIEW_REAL",
-      quote: "PLACEHOLDER_REVIEW_REAL",
+      dateLabel: "2 meses atrás",
+      quote:
+        "Uma clinica com O conceito de Atender as reais necessidades do Cliente,com Profissionais de Excelência no Atendimento e resolução conforme o paciente, deseja com saúde e estetica no sorriso.Muito Obrigada a Clínica Nurali.",
       verifiedSource: "Avaliação no Google",
     },
     {
-      id: "PLACEHOLDER_REVIEW_REAL_2",
-      author: "PLACEHOLDER_REVIEW_REAL",
+      id: "google-review-rania-omais",
+      author: "Rania Omais",
       rating: 5,
-      dateLabel: "PLACEHOLDER_REVIEW_REAL",
-      quote: "PLACEHOLDER_REVIEW_REAL",
+      dateLabel: "11 meses atrás",
+      quote:
+        "Ótimo atendimento, com profissionais muito dedicados e atenciosos, em um ambiente muito agradável e moderno",
       verifiedSource: "Avaliação no Google",
     },
     {
-      id: "PLACEHOLDER_REVIEW_REAL_3",
-      author: "PLACEHOLDER_REVIEW_REAL",
+      id: "google-review-cintia-karla",
+      author: "Cintia Karla",
       rating: 5,
-      dateLabel: "PLACEHOLDER_REVIEW_REAL",
-      quote: "PLACEHOLDER_REVIEW_REAL",
+      dateLabel: "11 meses atrás",
+      quote:
+        "Ambiente incrível, super bem equipado com tudo da melhor qualidade! Profissionais incríveis e muito atenciosos! Recomendo de olhos fechados!",
       verifiedSource: "Avaliação no Google",
     },
   ],

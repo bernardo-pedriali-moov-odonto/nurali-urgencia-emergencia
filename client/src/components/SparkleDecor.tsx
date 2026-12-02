@@ -199,8 +199,9 @@ interface SparkleLightBackdropProps {
 }
 
 /**
- * Fundo arquitetônico suave: linha de luz curva acompanhada por estrelas/diamantes
- * sutis em baixa opacidade, preservando 100% da legibilidade do texto à frente.
+ * Marca visual suave de fundo com estrelas/diamantes de 4 pontas (mesmo formato
+ * minimalista dos brilhos do site) em tamanhos variados, bem distribuídos e em
+ * opacidade baixa uniforme para preservar 100% da legibilidade do texto.
  */
 export function SparkleLightBackdrop({
   variant = "sweep-right",
@@ -208,49 +209,38 @@ export function SparkleLightBackdrop({
   className = "",
 }: SparkleLightBackdropProps) {
   const uid = useId().replace(/:/g, "");
-  const gradMain = `nurali-beam-${uid}`;
-  const gradSoft = `nurali-beam-soft-${uid}`;
-  const glowFilter = `nurali-glow-${uid}`;
+  const radialHalo = `nurali-star-halo-${uid}`;
 
-  const strokeColor = tone === "dark" ? "#E8D29B" : "#C5A059";
-  const starColor = tone === "dark" ? "#F0DDA9" : "#C5A059";
-  const coreOpacity = tone === "dark" ? 0.24 : 0.2;
-  const haloOpacity = tone === "dark" ? 0.13 : 0.09;
-  const companionOpacity = tone === "dark" ? 0.1 : 0.08;
-  const starOpacity = tone === "dark" ? 0.42 : 0.34;
+  const color = tone === "dark" ? "#E8D29B" : "#C5A059";
+  const largeOpacity = tone === "dark" ? 0.14 : 0.12;
+  const mediumOpacity = tone === "dark" ? 0.17 : 0.15;
+  const smallOpacity = tone === "dark" ? 0.2 : 0.17;
+  const haloOpacity = tone === "dark" ? 0.06 : 0.04;
 
-  const geometry = {
-    hero: {
-      mainPath: "M 270 -60 C 375 215, 515 475, 765 860",
-      companionPath: "M 225 -60 C 350 230, 500 500, 720 860",
-      stars: [
-        { cx: 342, cy: 132, r: 9.5, delay: 0 },
-        { cx: 534, cy: 486, r: 7.5, delay: 1.4 },
-        { cx: 696, cy: 742, r: 11, delay: 2.6 },
-      ],
-    },
-    "sweep-right": {
-      mainPath: "M 130 -60 C 440 190, 860 510, 1340 860",
-      companionPath: "M 90 -60 C 420 220, 840 535, 1290 860",
-      stars: [
-        { cx: 295, cy: 84, r: 8.5, delay: 0.3 },
-        { cx: 742, cy: 422, r: 7, delay: 1.7 },
-        { cx: 1175, cy: 738, r: 10, delay: 2.9 },
-      ],
-    },
-    "sweep-left": {
-      mainPath: "M 1310 -60 C 990 195, 575 510, 110 860",
-      companionPath: "M 1355 -60 C 1020 225, 600 540, 155 860",
-      stars: [
-        { cx: 1142, cy: 86, r: 9, delay: 0.5 },
-        { cx: 705, cy: 418, r: 7, delay: 1.9 },
-        { cx: 270, cy: 736, r: 9.5, delay: 3.1 },
-      ],
-    },
+  const stars = {
+    hero: [
+      { cx: 745, cy: 195, r: 34, opacity: largeOpacity, delay: 0 },
+      { cx: 120, cy: 640, r: 24, opacity: largeOpacity, delay: 1.8 },
+      { cx: 645, cy: 655, r: 14, opacity: mediumOpacity, delay: 3.1 },
+      { cx: 295, cy: 115, r: 7.5, opacity: smallOpacity, delay: 1.1 },
+      { cx: 835, cy: 445, r: 6.5, opacity: smallOpacity, delay: 2.5 },
+    ],
+    "sweep-right": [
+      { cx: 1245, cy: 175, r: 32, opacity: largeOpacity, delay: 0.4 },
+      { cx: 165, cy: 635, r: 20, opacity: mediumOpacity, delay: 2.2 },
+      { cx: 690, cy: 120, r: 9.5, opacity: smallOpacity, delay: 1.3 },
+      { cx: 1090, cy: 675, r: 7, opacity: smallOpacity, delay: 3.0 },
+    ],
+    "sweep-left": [
+      { cx: 190, cy: 175, r: 30, opacity: largeOpacity, delay: 0.6 },
+      { cx: 1265, cy: 625, r: 21, opacity: mediumOpacity, delay: 2.4 },
+      { cx: 865, cy: 135, r: 9, opacity: smallOpacity, delay: 1.5 },
+      { cx: 340, cy: 685, r: 6.5, opacity: smallOpacity, delay: 3.2 },
+    ],
   }[variant];
 
   const renderDiamondPath = (cx: number, cy: number, r: number) =>
-    `M ${cx} ${cy - r} C ${cx + r * 0.14} ${cy - r * 0.16}, ${cx + r * 0.16} ${cy - r * 0.14}, ${cx + r} ${cy} C ${cx + r * 0.16} ${cy + r * 0.14}, ${cx + r * 0.14} ${cy + r * 0.16}, ${cx} ${cy + r} C ${cx - r * 0.14} ${cy + r * 0.16}, ${cx - r * 0.16} ${cy + r * 0.14}, ${cx - r} ${cy} C ${cx - r * 0.16} ${cy - r * 0.14}, ${cx - r * 0.14} ${cy - r * 0.16}, ${cx} ${cy - r} Z`;
+    `M ${cx} ${cy - r} C ${cx + r * 0.11} ${cy - r * 0.16}, ${cx + r * 0.16} ${cy - r * 0.11}, ${cx + r} ${cy} C ${cx + r * 0.16} ${cy + r * 0.11}, ${cx + r * 0.11} ${cy + r * 0.16}, ${cx} ${cy + r} C ${cx - r * 0.11} ${cy + r * 0.16}, ${cx - r * 0.16} ${cy + r * 0.11}, ${cx - r} ${cy} C ${cx - r * 0.16} ${cy - r * 0.11}, ${cx - r * 0.11} ${cy - r * 0.16}, ${cx} ${cy - r} Z`;
 
   return (
     <div
@@ -264,71 +254,14 @@ export function SparkleLightBackdrop({
         fill="none"
       >
         <defs>
-          <linearGradient id={gradMain} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={strokeColor} stopOpacity="0" />
-            <stop offset="18%" stopColor={strokeColor} stopOpacity="0.85" />
-            <stop offset="52%" stopColor={strokeColor} stopOpacity="1" />
-            <stop offset="84%" stopColor={strokeColor} stopOpacity="0.8" />
-            <stop offset="100%" stopColor={strokeColor} stopOpacity="0" />
-          </linearGradient>
-
-          <linearGradient id={gradSoft} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={strokeColor} stopOpacity="0" />
-            <stop offset="30%" stopColor={strokeColor} stopOpacity="0.7" />
-            <stop offset="70%" stopColor={strokeColor} stopOpacity="0.7" />
-            <stop offset="100%" stopColor={strokeColor} stopOpacity="0" />
-          </linearGradient>
-
-          <filter id={glowFilter} x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="5.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
+          <radialGradient id={radialHalo} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor={color} stopOpacity="1" />
+            <stop offset="55%" stopColor={color} stopOpacity="0.22" />
+            <stop offset="100%" stopColor={color} stopOpacity="0" />
+          </radialGradient>
         </defs>
 
-        {/* Halo suave da linha de luz */}
-        <path
-          d={geometry.mainPath}
-          stroke={`url(#${gradSoft})`}
-          strokeWidth="10"
-          strokeLinecap="round"
-          opacity={haloOpacity}
-          filter={`url(#${glowFilter})`}
-        />
-
-        {/* Fio principal de luz */}
-        <path
-          d={geometry.mainPath}
-          stroke={`url(#${gradMain})`}
-          strokeWidth="1.35"
-          strokeLinecap="round"
-          opacity={coreOpacity}
-        />
-
-        {/* Pulso de luz percorrendo o fio suavemente */}
-        <path
-          d={geometry.mainPath}
-          stroke={strokeColor}
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          opacity={tone === "dark" ? 0.34 : 0.26}
-          filter={`url(#${glowFilter})`}
-          className="nurali-light-trace"
-        />
-
-        {/* Linha acompanhante ultrafina para profundidade editorial */}
-        <path
-          d={geometry.companionPath}
-          stroke={`url(#${gradSoft})`}
-          strokeWidth="0.75"
-          strokeDasharray="2 7"
-          opacity={companionOpacity}
-        />
-
-        {/* Estrelas / diamantes delicados ancorados ao longo da linha de luz */}
-        {geometry.stars.map((star, idx) => (
+        {stars.map((star, idx) => (
           <g
             key={idx}
             className="nurali-constellation-star"
@@ -340,15 +273,14 @@ export function SparkleLightBackdrop({
             <circle
               cx={star.cx}
               cy={star.cy}
-              r={star.r * 1.45}
-              fill={starColor}
-              opacity={tone === "dark" ? 0.08 : 0.06}
-              filter={`url(#${glowFilter})`}
+              r={star.r * 1.9}
+              fill={`url(#${radialHalo})`}
+              opacity={haloOpacity}
             />
             <path
               d={renderDiamondPath(star.cx, star.cy, star.r)}
-              fill={starColor}
-              opacity={starOpacity}
+              fill={color}
+              opacity={star.opacity}
             />
           </g>
         ))}
