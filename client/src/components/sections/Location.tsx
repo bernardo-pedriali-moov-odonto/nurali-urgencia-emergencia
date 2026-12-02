@@ -49,11 +49,17 @@ export function Location() {
               <div className="pt-0.5">
                 <h3 className="mb-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#B08C45]">Horários</h3>
                 <div className="text-sm leading-relaxed text-[#5E584F]">
-                  {hoursAvailable
-                    ? siteConfig.hours.map(({ days, time }) => (
+                  {hoursAvailable ? (
+                    <>
+                      {siteConfig.hours.map(({ days, time }) => (
                         <p key={days}>{days}: {time}</p>
-                      ))
-                    : "Confirme os horários disponíveis diretamente com a equipe."}
+                      ))}
+                      <p className="mt-1 font-medium text-[#B08C45]">{siteConfig.emergencyHours.fullText}</p>
+                      <p className="mt-0.5 text-xs text-[#6E6157]">{siteConfig.specialSchedule.fullText}</p>
+                    </>
+                  ) : (
+                    "Confirme os horários disponíveis diretamente com a equipe."
+                  )}
                 </div>
               </div>
             </div>

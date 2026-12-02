@@ -6,7 +6,7 @@ export function SeoMetadata() {
   useEffect(() => {
     const title = `${siteConfig.brandName} | Urgência odontológica e consulta rápida`;
     const description =
-      "Dor de dente, dente quebrado ou prótese solta? Fale diretamente com a Nuráli para verificar um encaixe rápido, diagnóstico preciso e valores explicados antes do tratamento.";
+      "Dor de dente, dente quebrado ou prótese solta? Atendimento odontológico de segunda a sexta (09:00 às 19:00), sábado (09:00 às 15:00), emergências até às 23:00 e atendimento especial aos domingos neste final de ano.";
     document.title = title;
 
     const setMeta = (selector: string, attribute: string, value: string) => {
@@ -59,17 +59,47 @@ export function SeoMetadata() {
         },
       }),
       hasMap: siteConfig.address.mapsLink,
-      openingHoursSpecification: siteConfig.hours.map(({ days, time }) => {
-        const [opens, closes] = time.split(" às ");
-        return {
+      openingHours: [
+        "Mo-Fr 09:00-19:00",
+        "Sa 09:00-15:00",
+      ],
+      openingHoursSpecification: [
+        ...siteConfig.hours.map(({ days, time }) => {
+          const [opens, closes] = time.split(" às ");
+          return {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: days === "Sábado"
+              ? ["Saturday"]
+              : ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens,
+            closes,
+          };
+        }),
+        {
           "@type": "OpeningHoursSpecification",
-          dayOfWeek: days === "Sábado"
-            ? ["Saturday"]
-            : ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens,
-          closes,
-        };
-      }),
+          description: siteConfig.emergencyHours.fullText,
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "09:00",
+          closes: "23:00",
+        },
+      ],
+      specialOpeningHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          description: siteConfig.specialSchedule.fullText,
+          dayOfWeek: ["Sunday"],
+          opens: "09:00",
+          closes: "23:00",
+        },
+      ],
     });
     document.head
       .querySelector('script[data-site-metadata="nurali"]')

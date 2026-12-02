@@ -3,7 +3,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { siteConfig } from "@/config/siteConfig";
 const faqs = [
   ["Como funciona a avaliação?", "A equipe conversa sobre o que você precisa, avalia o caso e explica as possibilidades de tratamento. Você recebe um plano com etapas e investimento apresentados antes de decidir."],
-  ["Vocês atendem urgências?", "Entre em contato pelo WhatsApp e descreva o que aconteceu. A equipe verifica os horários disponíveis para casos como dor de dente, dente quebrado ou prótese solta."],
+  ["Vocês atendem urgências?", "Sim. Atendemos de Segunda a Sexta: 09:00 às 19:00 e Sábado: 09:00 às 15:00, com Emergências: Atendimento até às 23:00 e Especial de Fim de Ano: Atendimento também aos Domingos durante este final de ano. Entre em contato pelo WhatsApp e descreva o que aconteceu."],
   ["Quanto tempo dura o tratamento?", "O tempo e o número de sessões variam conforme o diagnóstico e o procedimento. Equipamentos e protocolos atuais podem apoiar diagnósticos mais ágeis; a previsão é conversada após a avaliação."],
   ["Como funciona o investimento e o pagamento?", `O plano apresenta as etapas e os materiais indicados. ${siteConfig.paymentInfo.startsWith("[PLACEHOLDER:") ? "As condições de pagamento podem ser confirmadas diretamente com a equipe." : siteConfig.paymentInfo}`],
   ["A tecnologia substitui o cuidado humano?", "Não. Os recursos ajudam no diagnóstico e no planejamento; as decisões são explicadas e tomadas com acompanhamento profissional."],
