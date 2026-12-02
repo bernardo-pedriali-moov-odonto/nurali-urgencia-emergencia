@@ -14,6 +14,7 @@ import {
   DiamondSparkle,
   EyebrowSparkle,
   ScrollReveal,
+  SparkleLightBackdrop,
 } from "@/components/SparkleDecor";
 
 const treatments = [
@@ -61,6 +62,7 @@ export function NossosTratamentos() {
       id="tratamentos"
       aria-labelledby="treatments-title"
     >
+      <SparkleLightBackdrop variant="sweep-left" tone="light" />
       <BrandWatermark position="top-left" tone="light" size={250} />
       <div className="treatments-wrap relative z-10">
         <ScrollReveal>

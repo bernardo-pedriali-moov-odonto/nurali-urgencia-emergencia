@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { whatsappUrl } from "@/lib/site";
 import { ArrowRight, CalendarDays, Check, Clock3, Phone } from "lucide-react";
 import { SmartImage } from "./SmartImage";
-import { BrandWatermark, DiamondSparkle, EyebrowSparkle } from "@/components/SparkleDecor";
+import { BrandWatermark, DiamondSparkle, EyebrowSparkle, SparkleLightBackdrop } from "@/components/SparkleDecor";
 
 export function Hero() {
   return (
@@ -20,6 +20,7 @@ export function Hero() {
         className="hero__photo"
       />
       <div className="hero__veil" />
+      <SparkleLightBackdrop variant="hero" tone="dark" />
       <div className="hero__content">
         <div className="hero__status">
           <span className="hero__status-dot" />

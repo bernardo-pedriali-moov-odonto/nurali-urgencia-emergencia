@@ -6,6 +6,7 @@ import {
   DiamondSparkle,
   EyebrowSparkle,
   ScrollReveal,
+  SparkleLightBackdrop,
 } from "@/components/SparkleDecor";
 import "./LocationContact.css";
 
@@ -16,6 +17,7 @@ export function UrgencyContact() {
       id="localizacao"
       aria-labelledby="location-heading"
     >
+      <SparkleLightBackdrop variant="sweep-left" tone="dark" />
       <BrandWatermark position="bottom-left" tone="dark" size={250} />
       <div className="contact-layout relative z-10">
         <ScrollReveal>

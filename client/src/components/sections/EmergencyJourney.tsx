@@ -5,7 +5,7 @@ import { ArrowDownRight, ArrowRight, Check, Clock3, HeartPulse, Layers3, ScanLin
 import { siteConfig } from "@/config/siteConfig";
 import { whatsappUrl, trackEvent } from "@/lib/site";
 import { SmartImage } from "./SmartImage";
-import { BrandWatermark, DiamondSparkle, EyebrowSparkle, ScrollReveal } from "@/components/SparkleDecor";
+import { BrandWatermark, DiamondSparkle, EyebrowSparkle, ScrollReveal, SparkleLightBackdrop } from "@/components/SparkleDecor";
 
 const cases = [
   { title: "Dor de dente aguda ou latejante", copy: "Diagnóstico rápido e alívio imediato da dor com segurança.", icon: HeartPulse },
@@ -107,6 +107,7 @@ export function HowItWorks() {
       className="section steps-section relative overflow-hidden scroll-mt-[72px] lg:min-h-[calc(100vh-72px)] lg:py-8 xl:py-10 flex flex-col justify-center"
       id="como-funciona"
     >
+      <SparkleLightBackdrop variant="sweep-right" tone="dark" />
       <BrandWatermark position="bottom-left" tone="dark" size={240} />
       <div className="section-wrap relative z-10">
         <ScrollReveal>

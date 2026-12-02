@@ -5,6 +5,7 @@ import {
   DiamondSparkle,
   EyebrowSparkle,
   ScrollReveal,
+  SparkleLightBackdrop,
 } from "@/components/SparkleDecor";
 import "./Testimonials.css";
 
@@ -17,6 +18,7 @@ export function Testimonials() {
       className="testimonials-section relative overflow-hidden scroll-mt-[72px] lg:min-h-[calc(100vh-72px)] lg:py-8 xl:py-10 flex flex-col justify-center"
       aria-labelledby="testimonials-title"
     >
+      <SparkleLightBackdrop variant="sweep-right" tone="dark" />
       <BrandWatermark position="top-right" tone="dark" size={250} />
       <div className="testimonials-wrap relative z-10">
         <ScrollReveal>
