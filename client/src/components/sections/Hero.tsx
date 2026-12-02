@@ -89,6 +89,31 @@ export function Hero() {
         <div className="hero__note hidden lg:flex">
           Sem robôs. Você fala diretamente com a equipe.
         </div>
+
+        <div className="mt-6 w-full max-w-[380px] md:max-w-[440px] lg:hidden">
+          <div className="relative w-full aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden border border-[#E2C687]/35 shadow-xl shadow-black/20 bg-[#5A4B40]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[#E2C687]/60 to-transparent"
+            />
+            <SmartImage
+              priority
+              fit="cover"
+              src="/images/hero-dor-de-dente.webp"
+              alt="Mulher com dor de dente, com a mão apoiada no rosto"
+              scene="Retrato editorial de mulher com dor de dente emoldurado no Hero mobile"
+              className="h-full w-full object-cover object-[100%_22%]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-[#4A3E35]/75 via-[#4A3E35]/25 to-transparent"
+            />
+            <div className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#4A3E35]/80 backdrop-blur-md border border-[#E2C687]/40 text-[11px] font-medium tracking-wide text-[#F9F8F6]">
+              <DiamondSparkle size={10} color="#E2C687" />
+              <span>Emergências até 23h</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="hero__index">

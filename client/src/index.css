@@ -707,15 +707,15 @@ button, input, select { font: inherit; }
   }
   .mobile-topbar__dot { width: 6px; height: 6px; border-radius: 50%; background: #9cbb9f; box-shadow: 0 0 0 3px rgba(156,187,159,.18); flex-shrink: 0; }
   .mobile-topbar__highlight { color: #E2C687; font-weight: 700; }
-  .hero { display: flex; flex-direction: column; justify-content: center; min-height: 0; height: auto; margin-top: 0; padding: calc(var(--nav-height) + 34px) 0 46px; background: var(--nurali-deep); background-image: none; }
+  .hero { display: flex; flex-direction: column; justify-content: center; min-height: 0; height: auto; margin-top: 0; padding: calc(var(--nav-height) + 34px) 0 40px; background: var(--nurali-deep); background-image: none; }
   .hero__photo, .hero__photo.smart-image-placeholder { display: none; }
   .hero__veil { inset: 0; background: radial-gradient(circle at 50% 18%, rgba(122, 104, 91, 0.36), transparent 70%); }
   .hero__content { width: 100%; max-width: 560px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .hero__status, .hero__overline { display: none; }
-  .hero h1 { max-width: 520px; margin-inline: auto; font-size: clamp(2.45rem, 10.5vw, 3.6rem); line-height: 1.04; }
-  .hero h1 em { font-size: .95em; line-height: 1.02; }
-  .hero__summary { max-width: 440px; margin: 14px auto 20px; font-size: 13px; line-height: 1.65; }
-  .hero__actions { width: 100%; max-width: 380px; margin-inline: auto; flex-direction: column; align-items: stretch; gap: 10px; }
+  .hero h1 { max-width: 520px; margin-inline: auto; font-size: clamp(2.25rem, 9.5vw, 3.4rem); line-height: 1.06; }
+  .hero h1 em { font-size: .95em; line-height: 1.04; }
+  .hero__summary { max-width: 440px; margin: 14px auto 18px; font-size: 13px; line-height: 1.62; }
+  .hero__actions { width: 100%; max-width: 440px; margin-inline: auto; flex-direction: column; align-items: stretch; gap: 10px; }
   .hero__actions .button { width: 100%; min-height: 48px; font-size: 11px; }
   .hero__schedule-badges { justify-content: center; margin-top: 14px; gap: 6px; }
   .hero__schedule-pill { font-size: 10px; padding: 5px 12px; border-color: rgba(226,198,135,.48); background: rgba(197,160,89,.15); color: #F7E8C5; }
@@ -744,7 +744,8 @@ button, input, select { font: inherit; }
   .mobile-nav > a:not(.button) { padding: 14px 0; border-bottom: 1px solid var(--nurali-line); color: #453f37; font-size: 13px; text-decoration: none; }
   .mobile-nav .button { margin-top: 14px; }
   .hero__content { max-width: 520px; padding: 0 20px; }
-  .hero__summary { font-size: 13px; line-height: 1.65; }
+  .hero__actions { max-width: 380px; }
+  .hero__summary { font-size: 13px; line-height: 1.62; }
   .hero__actions .button { font-size: 10.5px; }
   .hero__trust span { font-size: 9.5px; }
   .triage-grid { grid-template-columns: 1fr; gap: 12px; }
