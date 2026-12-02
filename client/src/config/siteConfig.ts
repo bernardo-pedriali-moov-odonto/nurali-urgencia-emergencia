@@ -37,15 +37,15 @@ export const siteConfig = {
     "https://www.google.com/maps/search/?api=1&query=Nurali+Odontologia+e+Estetica+Orofacial+Foz+do+Iguacu",
   legal: {
     croClinic: "[PLACEHOLDER: CRO-PR CL-00000]",
-    technicalDirector: "Responsável Técnico: Dr. Mohamed — CRO-PR 000", // PLACEHOLDER: substituir pelo CRO definitivo
+    technicalDirector: "Responsável Técnico: Dr. Mohamed — CRO/PR 30181",
   },
   doctors: [
     {
       id: "dr-mohamed",
       name: "Dr. Mohamed",
       role: "Responsável Técnico",
-      cro: "CRO-PR 000", // PLACEHOLDER: substituir pelo número definitivo
-      croIsPlaceholder: true,
+      cro: "CRO/PR 30181",
+      croIsPlaceholder: false,
       specialty: "Implantodontista",
       shortBio: "Responsável técnico da clínica, com atuação focada em implantodontia, resolução ágil de urgências e procedimentos seguros com equipamentos de ponta.",
       photo: "/images/equipe-dr-mohamed.webp",

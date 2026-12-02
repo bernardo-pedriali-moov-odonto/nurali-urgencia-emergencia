@@ -115,10 +115,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <div className="hero__index">
-        NURÁLI <DiamondSparkle size={8} color="#E2C687" /> ATENDIMENTO IMEDIATO
-      </div>
     </section>
   );
 }
