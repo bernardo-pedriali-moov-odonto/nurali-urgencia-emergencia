@@ -56,7 +56,6 @@ export function Footer() {
       <div className="section-wrap footer-bottom">
         <div className="footer-legal">
           <Shield size={14} />
-          <span>{siteConfig.legal.croClinic}</span>
           <span>{siteConfig.legal.technicalDirector}</span>
         </div>
         <div className="footer-symbol">

@@ -36,7 +36,7 @@ export const siteConfig = {
   googleReviewsUrl:
     "https://www.google.com/maps/search/?api=1&query=Nurali+Odontologia+e+Estetica+Orofacial+Foz+do+Iguacu",
   legal: {
-    croClinic: "[PLACEHOLDER: CRO-PR CL-00000]",
+    croClinic: "CRO/PR 30181",
     technicalDirector: "Responsável Técnico: Dr. Mohamed — CRO/PR 30181",
   },
   doctors: [
