@@ -71,16 +71,22 @@ export function Hero() {
         </div>
 
         <div className="hero__trust">
-          {["Encaixe rápido", "Equipamentos de ponta", "Atendimento humano direto"].map((item) => (
-            <span key={item}>
-              <Check size={14} />
-              {item}
-            </span>
-          ))}
+          <span>
+            <Check size={14} />
+            Encaixe rápido
+          </span>
+          <span>
+            <Check size={14} />
+            Equipamentos de ponta
+          </span>
+          <span>
+            <Check size={14} />
+            <span className="lg:hidden">Atendimento humano (sem robôs)</span>
+            <span className="hidden lg:inline">Atendimento humano direto</span>
+          </span>
         </div>
 
-        <div className="hero__note">
-          <span />
+        <div className="hero__note hidden lg:flex">
           Sem robôs. Você fala diretamente com a equipe.
         </div>
       </div>

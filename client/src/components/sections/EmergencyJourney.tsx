@@ -1,19 +1,27 @@
 import "./ClinicAndTreatments.css";
 import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowDownRight, ArrowRight, Check, Clock3, HeartPulse, Layers3, ScanLine, ShieldCheck, Sparkles, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Clock3, X } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { whatsappUrl, trackEvent } from "@/lib/site";
 import { SmartImage } from "./SmartImage";
 import { BrandWatermark, DiamondSparkle, EyebrowSparkle, ScrollReveal, SparkleLightBackdrop } from "@/components/SparkleDecor";
+import {
+  BrokenToothIcon,
+  FallenCrownIcon,
+  LooseProsthesisIcon,
+  RootCanalIcon,
+  SwellingInfectionIcon,
+  ToothacheIcon,
+} from "@/components/EmergencyIcons";
 
 const cases = [
-  { title: "Dor de dente aguda ou latejante", copy: "Diagnóstico rápido e alívio imediato da dor com segurança.", icon: HeartPulse },
-  { title: "Dente quebrado ou lascado", copy: "Restauração rápida com materiais de alta resistência e acabamento natural.", icon: Sparkles },
-  { title: "Prótese solta ou quebrada", copy: "Reparo e estabilização ágil para voltar a falar e mastigar com tranquilidade.", icon: Layers3 },
-  { title: "Inchaço, abscesso ou infecção", copy: "Intervenção segura para controlar a inflamação e proteger sua saúde.", icon: ShieldCheck },
-  { title: "Urgência de canal (Endodontia)", copy: "Alívio da dor profunda com equipamentos modernos e precisão.", icon: ScanLine },
-  { title: "Restauração ou coroa que caiu", copy: "Proteção imediata do dente exposto contra sensibilidade e fraturas.", icon: Check },
+  { title: "Dor de dente aguda ou latejante", copy: "Diagnóstico rápido e alívio imediato da dor com segurança.", icon: ToothacheIcon },
+  { title: "Dente quebrado ou lascado", copy: "Restauração rápida com materiais de alta resistência e acabamento natural.", icon: BrokenToothIcon },
+  { title: "Prótese solta ou quebrada", copy: "Reparo e estabilização ágil para voltar a falar e mastigar com tranquilidade.", icon: LooseProsthesisIcon },
+  { title: "Inchaço, abscesso ou infecção", copy: "Intervenção segura para controlar a inflamação e proteger sua saúde.", icon: SwellingInfectionIcon },
+  { title: "Urgência de canal (Endodontia)", copy: "Alívio da dor profunda com equipamentos modernos e precisão.", icon: RootCanalIcon },
+  { title: "Restauração ou coroa que caiu", copy: "Proteção imediata do dente exposto contra sensibilidade e fraturas.", icon: FallenCrownIcon },
 ];
 const steps = [
   ["01", "Contato imediato, sem robôs", "Você chama no WhatsApp, explica o que está sentindo e já verificamos o horário mais próximo disponível."],

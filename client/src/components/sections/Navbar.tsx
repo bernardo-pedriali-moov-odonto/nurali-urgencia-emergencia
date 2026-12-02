@@ -1,10 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { whatsappUrl } from "@/lib/site";
+import { DiamondSparkle } from "@/components/SparkleDecor";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [hideTopBar, setHideTopBar] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setHideTopBar(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const links = [
     ["Emergências", "#emergencias"],
     ["Como funciona", "#como-funciona"],
@@ -16,6 +28,18 @@ export function Navbar() {
 
   return (
     <header className="site-nav">
+      <div
+        className={`mobile-topbar transition-all duration-300 lg:hidden ${
+          hideTopBar ? "mobile-topbar--hidden" : ""
+        }`}
+        aria-label="Informações de atendimento de urgência"
+        aria-hidden={hideTopBar}
+      >
+        <span className="mobile-topbar__dot" aria-hidden="true" />
+        <span>Atendimento de urgência e consultas rápidas</span>
+        <DiamondSparkle size={8} color="#E2C687" />
+        <strong className="mobile-topbar__highlight">Emergências até às 23h</strong>
+      </div>
       <div className="site-nav__inner">
         <a href="#inicio" className="brand-mark" aria-label={`${siteConfig.brandName}, início`}>
           <img

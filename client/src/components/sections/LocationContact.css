@@ -303,3 +303,28 @@
     height: 340px;
   }
 }
+
+@media (max-width: 767px) {
+  .location-card {
+    text-align: center;
+  }
+
+  .location-card__head h2 {
+    margin-inline: auto;
+  }
+
+  .location-card__detail {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .location-hours-highlights {
+    align-items: center;
+  }
+
+  .location-visual__head {
+    justify-content: center;
+    text-align: center;
+  }
+}

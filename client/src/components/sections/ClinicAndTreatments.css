@@ -431,33 +431,45 @@
   }
 
   .clinic-doctor-card {
-    grid-template-columns: minmax(102px, 0.42fr) minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    text-align: center;
   }
 
   .clinic-doctor-card__photo {
-    min-height: 195px;
+    min-height: 240px;
+    max-height: 300px;
   }
 
   .clinic-doctor-card__content {
-    padding: 17px;
+    padding: 20px 18px;
+  }
+
+  .clinic-doctor-card__identity {
+    justify-content: center;
+    padding-right: 0;
   }
 
   .clinic-doctor-card__identity h3 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .treatments-section {
     padding: 56px 0;
   }
+
+  .treatment-card {
+    align-items: center;
+    text-align: center;
+  }
 }
 
 @media (max-width: 420px) {
   .clinic-doctor-card {
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .clinic-doctor-card__content {
-    padding: 14px 12px;
+    padding: 18px 14px;
   }
 
   .clinic-doctor-card__badge {

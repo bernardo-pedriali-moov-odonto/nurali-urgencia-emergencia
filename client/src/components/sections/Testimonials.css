@@ -222,6 +222,24 @@
   }
 }
 
+@media (max-width: 767px) {
+  .testimonial-card {
+    align-items: center;
+    text-align: center;
+  }
+  .testimonial-card__header {
+    justify-content: center;
+    gap: 8px;
+    padding-right: 0;
+  }
+  .testimonial-author {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .testimonial-card,
   .testimonials-verified-badge {
