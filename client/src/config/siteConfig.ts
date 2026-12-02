@@ -34,7 +34,7 @@ export const siteConfig = {
     locationNotice: "Fim de Ano: atendimento também aos Domingos",
   },
   googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Nurali+Odontologia+Avenida+Jose+Maria+de+Brito+1474+Foz+do+Iguacu+PR",
+    "https://www.google.com/maps/search/?api=1&query=Nurali+Odontologia+e+Estetica+Orofacial+Foz+do+Iguacu",
   legal: {
     croClinic: "[PLACEHOLDER: CRO-PR CL-00000]",
     technicalDirector: "Responsável Técnico: Dr. Mohamed — CRO-PR 000", // PLACEHOLDER: substituir pelo CRO definitivo

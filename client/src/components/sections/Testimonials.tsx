@@ -123,7 +123,7 @@ export function Testimonials() {
             >
               <ShieldCheck size={14} className="text-[#E2C687]" aria-hidden="true" />
               <DiamondSparkle size={9} color="#E2C687" />
-              <span>Avaliações reais verificadas no Google</span>
+              <span>Mais avaliações no Google</span>
               <ExternalLink size={13} className="opacity-80" aria-hidden="true" />
             </a>
           </div>

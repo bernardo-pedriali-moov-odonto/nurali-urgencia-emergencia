@@ -31,14 +31,17 @@ export function ImplantIcon({ size = 22, className, ...props }: TreatmentIconPro
   );
 }
 
-/** 2) HOF (Harmonização Orofacial): perfil facial elegante + brilhos sutis */
+/** 2) HOF (Harmonização Orofacial): contorno facial harmônico e minimalista + brilhos */
 export function HofIcon({ size = 22, className, ...props }: TreatmentIconProps) {
   return (
     <svg {...baseSvgProps(size, className)} {...props}>
-      <path d="M10.5 3.5C12.6 4.4 13.8 6.4 13.8 8.4L15.4 11.1C15.7 11.6 15.4 12.2 14.8 12.3L13.6 12.5C13.6 13.4 14 14 14.4 14.4C13.7 14.8 13.6 15.5 14 16.1C13.3 16.4 13.2 17.1 13.2 17.8C13.1 19.3 11.8 20.5 10.1 20.5H8.2" />
-      <path d="M8.5 3.8C6.3 5.2 5 7.7 5 10.6C5 13.6 6.4 16.3 8.2 18.2V20.5" />
-      <path d="M18.2 5.2V8.2M16.7 6.7H19.7" />
-      <path d="M18.8 14.2V16.2M17.8 15.2H19.8" />
+      <path d="M5.5 10.6C5.5 6.5 7.9 4 11 4C14.1 4 16.5 6.5 16.5 10.6C16.5 15.2 14.1 19.7 11 20.2C7.9 19.7 5.5 15.2 5.5 10.6Z" />
+      <path d="M5.9 9.2C8.2 9.1 10.1 8 11.3 6.2C12.5 7.9 14.3 9 16.1 9.2" />
+      <path d="M8.1 12.4C8.6 11.9 9.4 11.9 9.9 12.4" />
+      <path d="M12.1 12.4C12.6 11.9 13.4 11.9 13.9 12.4" />
+      <path d="M9.6 16C10.4 16.7 11.6 16.7 12.4 16" />
+      <path d="M19.2 4V8M17.2 6H21.2" />
+      <path d="M19.8 12.6V15M18.6 13.8H21" />
     </svg>
   );
 }
