@@ -54,7 +54,7 @@ export const siteConfig = {
       id: "dra-hanin",
       name: "Dra. Hanin",
       role: "Corpo Clínico",
-      cro: "CRO-PR 36185",
+      cro: "CRO/PR 36185",
       croIsPlaceholder: false,
       specialty: "Especialista em HOF",
       shortBio: "Especialista em Harmonização Orofacial e cuidado odontológico humanizado, aliando materiais de alta performance, precisão técnica e resultados naturais.",
