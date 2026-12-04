@@ -66,7 +66,7 @@
   height: 100%;
   min-height: 208px;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 20%;
   background: #eee9df;
 }
 
@@ -302,6 +302,13 @@
     font-size: 14.5px;
   }
   .clinic-doctors-grid {
+    max-width: 620px;
+  }
+}
+
+@media (min-width: 960px) {
+  .clinic-doctors-grid {
+    max-width: 1040px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
@@ -430,14 +437,22 @@
     width: calc(100% - 40px);
   }
 
+  .clinic-doctors-grid {
+    max-width: 420px;
+  }
+
   .clinic-doctor-card {
     grid-template-columns: 1fr;
     text-align: center;
   }
 
   .clinic-doctor-card__photo {
-    min-height: 240px;
-    max-height: 300px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 4 / 5;
+    object-position: center 20%;
   }
 
   .clinic-doctor-card__content {

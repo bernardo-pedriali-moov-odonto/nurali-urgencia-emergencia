@@ -8,6 +8,7 @@ type SmartImageProps = {
   className?: string;
   fallbackPaths?: string[];
   fit?: "cover" | "contain";
+  objectPosition?: string;
   priority?: boolean;
 };
 
@@ -18,6 +19,7 @@ export function SmartImage({
   className = "",
   fallbackPaths = [],
   fit = "cover",
+  objectPosition,
   priority = false,
 }: SmartImageProps) {
   const paths = [src, ...fallbackPaths].filter(
@@ -45,7 +47,7 @@ export function SmartImage({
       alt={alt}
       loading={priority ? "eager" : "lazy"}
       className={className}
-      style={{ objectFit: fit }}
+      style={{ objectFit: fit, ...(objectPosition ? { objectPosition } : {}) }}
       onError={() => {
         if (pathIndex < paths.length - 1) setPathIndex((index) => index + 1);
         else setFailed(true);

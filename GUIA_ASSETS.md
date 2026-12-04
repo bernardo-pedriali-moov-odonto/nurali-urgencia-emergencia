@@ -16,13 +16,16 @@ Utilize os arquivos oficiais existentes em `/public/brand/`. Não redesenhe a ma
 
 ## Galeria e equipe
 
-As fotos enviadas foram otimizadas em WebP e estão em uso:
+As fotos reais da clínica e da equipe foram otimizadas para a web e estão em uso:
 
-- `/public/images/estrutura-consultorio.webp` — consultório.
-- `/public/images/estrutura-equipamentos.webp` — equipamentos odontológicos.
-- `/public/images/estrutura-recepcao.webp` — equipe na recepção da Nuráli.
-- `/public/images/equipe-dr-mohamed.webp` — retrato do Dr. Mohamed.
-- `/public/images/equipe-dr-hania.webp` — retrato da Dra. Hanin (nome original do arquivo preservado).
+- `/public/images/estrutura-recepcao.jpg` — recepção da clínica com iluminação orgânica em LED e balcão em mármore.
+- `/public/images/estrutura-fachada.jpg` — fachada oficial da Nuráli Odontologia e Estética Orofacial.
+- `/public/images/estrutura-consultorio-1.jpg` — consultório clínico com cadeira ergonômica bege e acabamento dourado.
+- `/public/images/estrutura-consultorio-2.jpg` — consultório com cadeira odontológica Versa e equipamentos de ponta.
+- `/public/images/estrutura-avaliacao.jpg` — sala de avaliação com luminária espiral dourada e mesa em mármore.
+- `/public/images/estrutura-planejamento.jpg` — sala de planejamento com nichos arqueados e mesa em mármore.
+- `/public/images/equipe-dr-mohamed.jpg` — retrato do Dr. Mohamed.
+- `/public/images/equipe-dra-hanin.jpg` — retrato da Dra. Hanin.
 
 Os dados do corpo clínico e de responsabilidade técnica são mantidos em `siteConfig.doctors` e `siteConfig.legal`. O CRO do Dr. Mohamed e o registro da clínica ainda são provisórios e devem ser substituídos pelos números definitivos antes da publicação.
 

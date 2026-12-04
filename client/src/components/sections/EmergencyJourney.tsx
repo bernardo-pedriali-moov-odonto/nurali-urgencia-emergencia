@@ -1,7 +1,7 @@
 import "./ClinicAndTreatments.css";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowDownRight, ArrowRight, Clock3, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ChevronLeft, ChevronRight, Clock3, X } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 import { whatsappUrl, trackEvent } from "@/lib/site";
 import { SmartImage } from "./SmartImage";
@@ -193,6 +193,30 @@ export function WhyNurali() {
 export function ClinicProof() {
   const [selected, setSelected] = useState<number | null>(null);
   const lastTrigger = useRef<HTMLButtonElement | null>(null);
+  const totalImages = siteConfig.gallery.length;
+
+  const showPrev = () => {
+    setSelected((current) => (current === null ? null : (current - 1 + totalImages) % totalImages));
+  };
+
+  const showNext = () => {
+    setSelected((current) => (current === null ? null : (current + 1) % totalImages));
+  };
+
+  useEffect(() => {
+    if (selected === null) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSelected((current) => (current === null ? null : (current - 1 + totalImages) % totalImages));
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSelected((current) => (current === null ? null : (current + 1) % totalImages));
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selected, totalImages]);
 
   return (
     <Dialog.Root open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
@@ -207,7 +231,7 @@ export function ClinicProof() {
                 <EyebrowSparkle className="eyebrow">04 / Um espaço preparado</EyebrowSparkle>
                 <h2>Estrutura que ajuda a <em>resolver.</em></h2>
               </div>
-              <p>Equipamentos e materiais escolhidos para um diagnóstico preciso e um atendimento seguro.</p>
+              <p>Ambientes reais da Nuráli em Foz do Iguaçu, preparados com tecnologia atual e conforto para o seu atendimento.</p>
             </div>
           </ScrollReveal>
           <ScrollReveal delay={0.08}>
@@ -216,13 +240,22 @@ export function ClinicProof() {
                 {siteConfig.gallery.map((image, index) => (
                   <Dialog.Trigger asChild key={image.src}>
                     <button
-                      className={`gallery-item gallery-item--${index + 1}`}
+                      className={`gallery-item gallery-item--${image.orientation} gallery-item--${index + 1}`}
                       type="button"
                       onClick={(event) => { lastTrigger.current = event.currentTarget; setSelected(index); }}
                       aria-label={`Ampliar imagem: ${image.title}`}
                     >
-                      <SmartImage src={image.src} alt={image.title} scene={image.scene} className="gallery-item__image" />
-                      <span className="gallery-item__caption">{image.title}<ArrowDownRight size={15} /></span>
+                      <SmartImage
+                        src={image.src}
+                        alt={image.title}
+                        scene={image.scene}
+                        objectPosition={image.objectPosition}
+                        className="gallery-item__image"
+                      />
+                      <span className="gallery-item__caption">
+                        <span>{image.title}</span>
+                        <ArrowDownRight size={15} />
+                      </span>
                     </button>
                   </Dialog.Trigger>
                 ))}
@@ -241,17 +274,34 @@ export function ClinicProof() {
             >
               <Dialog.Title className="sr-only">Imagem ampliada: {siteConfig.gallery[selected].title}</Dialog.Title>
               <Dialog.Close className="lightbox__close" aria-label="Fechar imagem"><X /></Dialog.Close>
+              <button
+                type="button"
+                className="lightbox__nav lightbox__nav--prev"
+                aria-label="Imagem anterior"
+                onClick={(event) => { event.stopPropagation(); showPrev(); }}
+              >
+                <ChevronLeft size={22} />
+              </button>
               <div className="lightbox__content" onClick={(event) => event.stopPropagation()}>
                 <SmartImage
                   key={siteConfig.gallery[selected].src}
                   priority
+                  fit="contain"
                   src={siteConfig.gallery[selected].src}
                   alt={siteConfig.gallery[selected].title}
                   scene={siteConfig.gallery[selected].scene}
                   className="lightbox__image"
                 />
-                <span>{siteConfig.gallery[selected].title} · {selected + 1} de {siteConfig.gallery.length}</span>
+                <span>{siteConfig.gallery[selected].title} · {selected + 1} de {totalImages}</span>
               </div>
+              <button
+                type="button"
+                className="lightbox__nav lightbox__nav--next"
+                aria-label="Próxima imagem"
+                onClick={(event) => { event.stopPropagation(); showNext(); }}
+              >
+                <ChevronRight size={22} />
+              </button>
             </Dialog.Content>
           </Dialog.Portal>
         )}
