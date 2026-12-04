@@ -1,6 +1,5 @@
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 
 interface DiamondSparkleProps {
   size?: number;
@@ -123,6 +122,7 @@ export function BrandWatermark({
       alt=""
       aria-hidden="true"
       loading="lazy"
+      decoding="async"
       width={size}
       height={size}
       style={{
@@ -173,22 +173,42 @@ export function ScrollReveal({
   delay = 0,
   className = "",
 }: ScrollRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
-      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: shouldReduceMotion ? 0 : 0.55,
-        delay: shouldReduceMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className={className}
+    <div
+      ref={ref}
+      style={delay > 0 ? { transitionDelay: `${delay}s` } : undefined}
+      className={`nurali-reveal ${visible ? "nurali-reveal--visible" : ""} ${className}`.trim()}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 

@@ -11,6 +11,8 @@ export function Footer() {
           <img
             src="/brand/logo-principal.png"
             alt={siteConfig.brandName}
+            loading="lazy"
+            decoding="async"
             onLoad={(event) => {
               event.currentTarget.nextElementSibling?.setAttribute("hidden", "true");
             }}

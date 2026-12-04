@@ -4,6 +4,15 @@ import { siteConfig } from "@/config/siteConfig";
 import { whatsappUrl } from "@/lib/site";
 import { DiamondSparkle } from "@/components/SparkleDecor";
 
+const NAV_LINKS = [
+  ["Emergências", "#emergencias"],
+  ["Como funciona", "#como-funciona"],
+  ["Tecnologia", "#tecnologia"],
+  ["Tratamentos", "#tratamentos"],
+  ["Dúvidas", "#duvidas"],
+  ["Localização", "#localizacao"],
+] as const;
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [hideTopBar, setHideTopBar] = useState(false);
@@ -16,15 +25,6 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const links = [
-    ["Emergências", "#emergencias"],
-    ["Como funciona", "#como-funciona"],
-    ["Tecnologia", "#tecnologia"],
-    ["Tratamentos", "#tratamentos"],
-    ["Dúvidas", "#duvidas"],
-    ["Localização", "#localizacao"],
-  ];
 
   return (
     <header className="site-nav">
@@ -45,8 +45,10 @@ export function Navbar() {
           <img
             src="/brand/logo-completo.png"
             alt={siteConfig.brandName}
-            width={1630}
-            height={486}
+            width={520}
+            height={155}
+            decoding="async"
+            fetchPriority="high"
             onLoad={(event) => {
               event.currentTarget.nextElementSibling?.setAttribute("hidden", "true");
             }}
@@ -59,7 +61,7 @@ export function Navbar() {
           <span hidden>Nuráli</span>
         </a>
         <nav className="site-nav__links" aria-label="Navegação principal">
-          {links.map(([name, href]) => (
+          {NAV_LINKS.map(([name, href]) => (
             <a key={href} href={href}>{name}</a>
           ))}
         </nav>
@@ -86,7 +88,7 @@ export function Navbar() {
       </div>
       {open && (
         <nav className="mobile-nav" aria-label="Navegação móvel">
-          {links.map(([name, href]) => (
+          {NAV_LINKS.map(([name, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>
           ))}
           <a

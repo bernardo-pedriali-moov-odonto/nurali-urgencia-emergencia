@@ -46,6 +46,8 @@ export function SmartImage({
       src={paths[pathIndex]}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={priority ? "high" : undefined}
       className={className}
       style={{ objectFit: fit, ...(objectPosition ? { objectPosition } : {}) }}
       onError={() => {
