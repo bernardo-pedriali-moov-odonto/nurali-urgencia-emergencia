@@ -46,8 +46,8 @@ export const siteConfig = {
       role: "Responsável Técnico",
       cro: "CRO/PR 30181",
       croIsPlaceholder: false,
-      specialty: "Implantodontista e Especialista em Prótese",
-      shortBio: "Responsável técnico da clínica, com atuação focada em implantodontia, prótese dentária, resolução ágil de urgências e procedimentos seguros com equipamentos de ponta.",
+      specialty: "Implantodontista e Protesista",
+      shortBio: "Responsável técnico da clínica, com atuação focada em implantodontia, especialista em prótese dentária, resolução ágil de urgências e procedimentos seguros com equipamentos de ponta.",
       photo: "/images/equipe-dr-mohamed.jpg",
     },
     {
